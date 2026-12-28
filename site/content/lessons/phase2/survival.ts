@@ -1,0 +1,145 @@
+import type { Lesson } from '../../model.ts'
+
+const survival: Lesson[] = [
+  {
+    id: 'concentration-risk', phase: 2, lines: [77, 88],
+    title: 'When three trades are really one bet',
+    hook: 'You buy shares in an airline, a hotel and a travel website. You feel safe, because that is three companies. What happens if people stop travelling?',
+    story: 'The Rao family owns three umbrella shops. Each one has a different name and sits in a different part of town. Mr Rao sleeps well. “If one shop has a bad month, the other two will help,” he says. Then the rains fail. All three shops stand empty in the same week. He thought he had three businesses. He really had one bet on rain, made three times.',
+    explain: [
+      'You already limit the loss on each trade to 1–2% of your money. That rule looks at one trade at a time. It cannot see that several trades may lose together. This lesson adds that missing check.',
+      'Concentration means that too much of your money depends on one thing. It may be one company. It may also be one cause that sits behind many companies, such as holiday travel, oil prices or interest rates.',
+      'Correlation tells you how closely two prices tend to move together. It runs from +1 to −1. Near +1, they usually rise and fall together. Near −1, one usually rises when the other falls. Near 0, there is no clear straight-line link.',
+      'Why does this matter? Three small losses on three different days are easy to live with. The same three losses on one morning are one large loss. Borrowed money makes that large loss larger still.',
+    ],
+    words: [
+      ['Concentration', 'Having too much of your money depend on one thing.'],
+      ['Correlation', 'A number from −1 to +1 that shows how closely two prices tend to move together.'],
+      ['Shared cause', 'One event or condition that can move several of your trades at once.'],
+      ['Group limit', 'The most you may lose on all related trades together.'],
+      ['Equity', 'Your own money in the account, after taking away what you owe.'],
+      ['Gross exposure', 'The full size of everything you bought plus everything you sold short.'],
+      ['Net exposure', 'What you bought minus what you sold short.'],
+      ['Leverage', 'Holding positions larger than your own money, often by borrowing.'],
+    ],
+    steps: [
+      ['Look for the shared cause', 'Write one line for each trade: “This loses money if…”. Suppose the airline, the hotel and the travel website all end with “fewer people travel”. Then they belong in one group. Different names and logos do not matter. Look inside funds too. If you own a bank fund and also its largest bank, you own that bank twice.'],
+      ['Check how they have moved', 'Next, look at past prices. Did the three shares tend to fall on the same days? If so, their correlation is high. The past can show a weak link just before a strong one appears. Your “This loses money if…” line may warn you sooner.'],
+      ['Add up the losses', 'Imagine that the bad event happens and every stop in the group is hit. Add the planned losses. Say each of three trades can lose 1% of your equity. Together they can lose 3%. That is the true size of your bet on travel. No single trade shows you this number.'],
+      ['Set three limits', 'Use one limit for each trade, one for each group and one for the whole account. For practice, try 1%, 2% and 4%. These are examples, not magic numbers. A new trade must pass all three. If the group is full, skip the trade or make the others smaller.'],
+      ['Count the full size', 'Limits on loss depend on your stops working. So limit the size of your positions as well. Add what you bought and what you sold short. Do not subtract one from the other. This is your gross exposure. Subtracting can make a large account look small, and both sides can lose on the same day.'],
+      ['Keep leverage low', 'Suppose you have ₹100 and hold shares worth ₹300. That is 3× leverage. If the whole group falls 10%, you lose ₹30, which is 30% of your money. You then need a gain of about 43% to get back. Choose your highest leverage while you are calm. Never raise it to win back a loss. As a beginner, you can simply choose not to borrow.'],
+    ],
+    lab: 'margin', tryIt: 'Think of the shares in this lab as your whole travel group. Set “Leverage ×” to 1 and “Shared price move %” to −10. Leave “Group loss limit %” at 20. You lose 10%, which is within your group limit. Now change only the leverage. At 2 you lose 20%, right at the limit. At 3 you lose 30%, and the lab says that is more than your group limit. At 10 it says “Equity wiped out”. The shares fell by the same 10% every time.',
+    formula: 'Shared shock loss = sum of losses under the same bad event. Gross leverage = sum of absolute position values ÷ equity.',
+    formulaWords: 'First, pick one bad event. Add up what every trade would lose if it happened. Second, add the full size of all your positions. “Absolute” means you treat a short position as a plus, not a minus. Divide that total by your own money. The answer tells you how many times your own money is at work.',
+    walkthrough: [
+      'Your equity is ₹10,000. You plan to risk ₹100 on each of three travel trades.',
+      'Each trade alone risks 100 ÷ 10,000 = 1%. All three pass the limit for one trade.',
+      'Travel slows and all three stops are hit. You lose 100 + 100 + 100 = ₹300.',
+      'As a share of your equity, that is 300 ÷ 10,000 = 3%.',
+      'Your group limit is 2%, which is ₹200. You are ₹100 over it.',
+      'If prices jump past the stops and each trade loses ₹150, you lose ₹450. That is 4.5%.',
+      'To keep all three trades, risk at most 200 ÷ 3 = ₹66.67 on each. Round down to ₹66, and the total is ₹198.',
+    ],
+    example: 'Now look at size. You have ₹10,000 of your own. You buy shares worth ₹12,000 and sell short shares worth ₹8,000. The net exposure is 12,000 − 8,000 = ₹4,000, which looks calm. The gross exposure is 12,000 + 8,000 = ₹20,000. That is 2× your own money. On a bad day, the shares you bought fall 5% and you lose ₹600. The shares you sold short rise 5% and you lose ₹400. You are down ₹1,000, or 10% of your money.',
+    deeper: 'Correlation is measured over a chosen stretch of time. Use the last three months and you get one answer. Use the last three years and you may get another. The number can also change when markets are under stress. Shares that had little to do with each other may then fall together.\n\nA correlation of 0 does not mean two things are unrelated. The number looks only for a straight-line link. Picture a trade that gains when the market moves a lot, in either direction, and loses on quiet days. Its correlation with the market can be close to 0. Yet everything it does depends on the market.\n\nSo do not trust the number alone. Ask a “what if” question as well. A hedge is a second position meant to gain when the first one loses. What if the usual link breaks and both lose together? Add up that loss. If you could not live with it, make the positions smaller.',
+    trap: 'Beginners check each trade, see 1% and feel safe. They never add the related ones together. Before you buy, ask: “What else do I hold that would lose on the same bad day?” Count that too.',
+    realLife: 'Many broker and fund apps show how your money is split between sectors. A sector is a group of similar businesses, such as banks or software. Open that page and look for one large slice. If you work for a company and also own its shares, one bad year could hurt both your salary and your savings.',
+    recap: [
+      'Count causes, not company names.',
+      'Trades that lose for the same reason are one bet. Add their losses.',
+      'Set a limit for each trade, each group and the whole account.',
+      'Bought and short positions both add to your gross size.',
+      'Leverage makes a shared fall larger. Past correlation cannot promise safety.',
+    ],
+    scene: { kind: 'bars', labels: ['Airline', 'Hotel', 'Website', 'Total loss', 'Group limit'], unit: '₹', frames: [
+      { say: 'You have ₹10,000. Your limit for one group is a loss of ₹200.', values: [0, 0, 0, 0, 200] },
+      { say: 'The airline trade could lose ₹100. That is 1%, so it looks fine.', values: [100, 0, 0, 100, 200] },
+      { say: 'The hotel trade could lose ₹100 too. Now the group limit is full.', values: [100, 100, 0, 200, 200] },
+      { say: 'Add the website. If travel slows, all three lose. The total is ₹300.', values: [100, 100, 100, 300, 200] },
+      { say: 'Risk ₹66 on each trade instead. The total is ₹198, inside the limit.', values: [66, 66, 66, 198, 200] },
+    ] },
+    quiz: [
+      ['You own a bank fund. Which new share adds most clearly to the same bet?', 'The largest bank inside that fund', 'A company whose name starts with a different letter', 'You already own part of that bank through the fund. Buying it again adds to the same risk. A new name feels different, but a name tells you nothing about what moves the share.'],
+      ['You buy shares worth ₹500 and sell short shares worth ₹500. What is your gross exposure?', '₹1,000', '₹0', 'Gross adds the size of both sides: 500 + 500 = 1,000. You get zero if you subtract. That is the net exposure, and it hides the fact that both sides can lose.'],
+      ['Two shares had a correlation of 0 last year. Can both fall sharply tomorrow?', 'Yes', 'No, because they are not linked', 'The number describes a straight-line link in past prices. It does not limit what can happen next. Zero sounds like “no link at all”, which is why it feels safe.'],
+    ],
+    recall: 'Make up four trades and write “This loses money if…” for each one. Put them into groups. Then choose a group limit that would make you reject one trade that looked fine on its own, and explain why.',
+    reading: ['FINRA: Concentration Risk', 'https://www.finra.org/investors/insights/concentration-risk', 'See how the same shares can hide inside funds, and why shares in your own employer need care.'],
+  },
+  {
+    id: 'risk-of-ruin', phase: 2, lines: [75, 77],
+    title: 'Can you survive a losing streak?',
+    hook: 'Two traders have the same wins and the same losses. One finishes the year. The other has to stop after seven trades. How can that be?',
+    story: 'Four cousins play a board game. Each starts with ten coins, and anyone who runs out must leave. On each turn you bet some coins on a dice roll. Kabir bets five coins a turn. He loses twice and is out. Asha bets one coin a turn. She loses twice as well, but she still has eight coins. Later the dice turn kind. Asha is there to enjoy it. Kabir is only watching.',
+    explain: [
+      'In trading, ruin means falling so low that you have to stop. It does not have to mean ₹0. You choose the level before you start. We call it your failure floor.',
+      'You already know expectancy, the average result of a trade. A good average is not enough. It describes many trades, and you must still be in the game to make them. A bad run at the start can put you out before the good trades arrive.',
+      'You cannot choose the order of your wins and losses. You can choose how much you risk each time. Smaller bets give you room for more losses in a row. That is the main reason for the 1–2% rule.',
+    ],
+    words: [
+      ['Ruin', 'Falling to a level where you can no longer carry on.'],
+      ['Failure floor', 'The level you choose in advance that counts as ruin.'],
+      ['Risk of ruin', 'The chance of touching that floor within a set number of trades.'],
+      ['Losing streak', 'Several losses in a row.'],
+      ['Path', 'The full journey of your account, trade by trade, not only where it ends.'],
+      ['Simulation', 'Letting a computer play out many made-up futures under the same rules.'],
+    ],
+    steps: [
+      ['Choose your floor', 'Decide what would make you stop. Say you start with ₹1,000 and choose ₹500. Below that, you could not trade properly, or you could not bear it. Write the number down first. If you choose it after a bad week, you will be tempted to move it lower.'],
+      ['Choose how many trades', 'Risk of ruin needs a length of time. The chance of touching the floor in 10 trades is not the same as in 200. More trades give bad luck more chances to form a long streak. So always say both parts: “the chance of touching ₹500 within 100 trades”.'],
+      ['See why the order matters', 'Suppose you will have four wins and seven losses. If the wins come first, you build a cushion and the losses eat into it. If the losses come first, there is no cushion. You may touch the floor and have to stop. Then the four wins never reach you.'],
+      ['Count every touch', 'Look at the whole path, not only the end. A path may fall to ₹480 and later climb to ₹1,100. If your floor is ₹500, that path still counts as ruin. In real life you would have stopped at ₹480. The climb would have happened without you.'],
+      ['Risk a share of what is left', 'You start with ₹1,000. Betting a fixed ₹100 each time takes you to ₹500 after five losses. By then, ₹100 is 20% of what you have. Betting 10% of what is left works differently. The bets shrink to ₹90, then ₹81. Now it takes seven losses to fall below ₹500.'],
+      ['Make the bets smaller', 'This helps most. Start with ₹1,000 and lose ten times in a row. At 10% risk, you have about ₹348.68. At 2% risk, you still have about ₹817.07. The luck was just as bad. At 2%, you would need 35 losses in a row to fall below ₹500.'],
+      ['Know what small bets cannot do', 'Small bets buy you time. They do not turn a bad plan into a good one. If your average trade loses money, small bets only make you lose more slowly. You need both: a plan with a positive average, and bets small enough to last until that average can show.'],
+    ],
+    lab: 'paths', tryIt: 'Leave every setting as it is and press “Run 1,000 paths”. The start is 100 and the failure floor is 70. At 3% risk, 108 of 1,000 paths touch the floor. Only 30 end there. The other 78 ended above the floor, but you would already have stopped. Look at “60 of your 1,000 futures” and find lines that cross the dashed floor. Now set “Risk per R %” to 6 and run again. The number jumps to 382. Set it to 1 and it drops to 0. Keep the seed the same, so that only your bet size changes.',
+    formula: 'Estimated ruin frequency = paths touching the failure floor or lower ÷ paths tested. Equity after n losses in a row = start × (1 − risk fraction)ⁿ.',
+    formulaWords: 'For the first one, count the futures that touched your floor at any time. Divide by all the futures you tried. For the second, take the share you keep after one loss. At 10% risk you keep 0.9. Multiply your starting money by 0.9 once for each loss. The small n is the number of losses.',
+    walkthrough: [
+      'You start with ₹1,000 and your floor is ₹500. You risk 10%. A win adds 20% and a loss takes 10%.',
+      'Four wins first: 1,000 × 1.2 × 1.2 × 1.2 × 1.2 = ₹2,073.60.',
+      'Then seven losses: 2,073.60 × 0.9, seven times over, is about ₹991.80. You never touched ₹500.',
+      'Now the seven losses first: 1,000 × 0.9, seven times over, is about ₹478.30. You are below ₹500 and must stop.',
+      'If you had carried on, four wins would give 478.30 × 1.2, four times over. That is about ₹991.80 again.',
+      'The end is the same, but the second trader never gets there.',
+      'At 2% risk, seven losses first leave about ₹868.13. You are still well above the floor.',
+    ],
+    example: 'A computer plays 1,000 made-up futures for a plan. Seven of them touch the floor. The estimate is 7 ÷ 1,000 = 0.7%. That sounds small, but read it with care. It holds only for the win chance, bet size and number of trades you typed in. If your real win chance is lower than you typed, the real danger is higher. Test a worse win chance as well, and see how fast the number grows.',
+    deeper: 'Why did both orders end at ₹991.80? Because you were multiplying, and 1.2 × 0.9 equals 0.9 × 1.2. When you risk a fixed share each time, order does not change the final number. It changes how low you go on the way. The floor turns that into a real difference, because it can stop you halfway.\n\nMost simple simulations assume that each trade is independent. This means the last result does not change the next chance, as with a fair coin. Real losses can come in groups. A plan that works in a rising market may lose again and again when the market turns. Sudden price jumps can also make a loss larger than planned, and costs take a little each time. So the real risk may be higher than the simulation says.\n\nBe careful with a result of zero. In the lab, 1% risk gave 0 paths out of 1,000. That does not prove the risk is zero. It means you did not see it in that many tries. A rarer bad run may still exist.',
+    code: `# Each list is one possible future for your account.
+paths = [[100, 78, 105], [100, 88, 90], [100, 80, 95]]
+floor = 80
+# Check the lowest point of each path, not the last one.
+hits = sum(min(path) <= floor for path in paths)
+print(hits, "of", len(paths), "paths touched the floor")`,
+    trap: 'Beginners look only at the final balance. A path that ends in profit looks safe, even if it once fell below the floor. Always ask, “What was the lowest point, and would I still have been trading?”',
+    realLife: 'You may see an advert that shows only how much a strategy made in the end. Look for the largest fall on the way, often called “maximum drawdown”. Then picture that fall in your own account, in rupees. Would you have kept going? People who test strategies for a living ask this too, because a strategy is no use if you must stop before it recovers.',
+    recap: [
+      'Ruin means hitting a floor you chose, not only reaching zero.',
+      'You cannot choose the order of wins and losses. You can choose your bet size.',
+      'Count every path that touches the floor, even if it climbs back.',
+      'Small bets help you last. They cannot fix a losing plan.',
+    ],
+    scene: { kind: 'line', series: [
+      ['Wins first', [1000, 1200, 1440, 1728, 2073.6, 1866.24, 1679.62, 1511.65, 1360.49, 1224.44, 1102, 991.8]],
+      ['Losses first', [1000, 900, 810, 729, 656.1, 590.49, 531.44, 478.3, 573.96, 688.75, 826.5, 991.8]],
+    ], frames: [
+      { say: 'Two traders start with ₹1,000. Both must stop at ₹500.', to: 1, levels: [['Floor', 500]] },
+      { say: 'One gets four wins first. The other starts with four losses.', to: 5, levels: [['Floor', 500]] },
+      { say: 'After seven losses in a row, the second trader has ₹478 and must stop.', to: 8, levels: [['Floor', 500]] },
+      { say: 'Both lines would end at about ₹992. The second trader is not there to see it.', to: 12, levels: [['Floor', 500]] },
+    ] },
+    quiz: [
+      ['Your floor is ₹75. A path falls to ₹70 and later ends at ₹110. Does it count as ruin?', 'Yes', 'No, because it recovered', 'It touched the floor, so you would have stopped at ₹70. The happy ending is tempting, but you would not have been trading when it came.'],
+      ['You have ₹100 and lose 10% of what is left, twice. How much remains?', '₹81', '₹80', 'The first loss is ₹10, which leaves ₹90. The second is 10% of ₹90, which is ₹9. So you have ₹81. You get ₹80 if you take 10% of the first ₹100 both times.'],
+      ['You want to know how bet size changes your risk of ruin. What should you change in the lab?', 'Only the risk per trade', 'The risk and the win chance together', 'If you change one thing, you know what caused the new result. If you change two, you cannot tell which one did it. Changing both feels quicker, but it hides the answer.'],
+    ],
+    recall: 'Use the board game with ten coins to explain two things to a friend. Why can a player with good luck later still lose the game? And why does betting one coin help more than betting five?',
+    reading: ['Python: Random sampling and simulations', 'https://docs.python.org/3/library/random.html#examples', 'See how a few lines of code can play out many random futures.'],
+  },
+]
+
+export default survival

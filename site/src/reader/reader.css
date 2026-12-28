@@ -1,0 +1,34 @@
+.command-tools .listen { color: var(--cyan); padding-inline: .6rem; gap: .35rem }
+.listen i { width: .4rem; height: .4rem; background: currentColor; border-radius: 50%; animation: workspace-pulse 2s infinite }
+.reader {
+  position: absolute; z-index: 1; top: calc(100% + .45rem); right: clamp(.65rem, 2.5vw, 3rem);
+  width: min(26rem, calc(100vw - 1.3rem)); max-height: calc(100dvh - 5rem); overflow: auto;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; padding: 1rem;
+  background: var(--panel); color: var(--text); border: 1px solid var(--border); border-top: 2px solid var(--cyan);
+  box-shadow: 0 20px 50px #060d1099; animation: rise .22s ease-out; overscroll-behavior: contain;
+}
+.reader header, .reader-jump { display: flex; align-items: center; justify-content: space-between; gap: .55rem }
+.reader header strong { font: 600 1.6rem/1 var(--heading) }
+.reader small { display: block; color: var(--muted); font-size: .78rem; line-height: 1.45 }
+.reader header small { margin-top: .15rem }
+.reader-status { font: 600 .72rem/1.25 var(--mono); color: var(--cyan) }
+.reader progress { width: 100%; height: .32rem; accent-color: var(--cyan) }
+.reader-preview { padding: .7rem; background: var(--bg); line-height: 1.42; overflow-wrap: anywhere }
+.reader-transport { display: grid; grid-template-columns: 38px minmax(0, 1fr) 38px minmax(0, 1fr); gap: .35rem }
+.reader-transport button, .reader header button { padding: .3rem }
+.reader header button { flex: 0 0 40px }
+.reader .reader-toggle { background: var(--signal); border-color: var(--signal); color: var(--on-signal) }
+.reader .reader-toggle:not(:disabled):hover { background: #efffbe; color: var(--on-signal) }
+.reader-jump { font-size: .86rem }
+.reader select { font-size: .86rem; min-width: 0; padding: .45rem .25rem; min-height: 40px; text-overflow: ellipsis }
+.reader-jump select { flex: 1; width: 0 }
+@media (max-width: 590px) {
+  .command-tools .listen span { display: none }
+  .command-tools .listen { width: 40px; position: relative }
+  .listen i { position: absolute; right: 3px; top: 4px }
+}
+@media (max-width: 365px) {
+  .reader { padding: .65rem }
+  .reader-transport button { font-size: .8rem; gap: .2rem }
+  .reader-transport select { font-size: .78rem }
+}

@@ -1,0 +1,9 @@
+.python-cell { min-width: 0; border: 1px solid var(--border); background: var(--panel); border-radius: 12px; overflow: hidden }
+.python-cell .row { padding: .7rem; gap: .5rem }
+.python-cell .row strong { margin-right: auto; font: 600 .86rem var(--mono) }
+.python-cell textarea, .python-cell pre { width: 100%; display: block; font: .86rem/1.7 var(--mono); background: var(--bg); border: none; padding: 1rem; color: var(--text); border-radius: 0; margin: 0; resize: vertical; white-space: pre; overflow: auto }
+.python-cell textarea:focus-visible { outline-offset: -3px }
+.python-cell pre { color: var(--blue); white-space: pre-wrap; overflow-wrap: anywhere }
+.python-cell pre[role=alert] { color: var(--orange) }
+.python-cell small, .python-cell [role=status]:not(:empty) { display: block; padding: .85rem; overflow-wrap: anywhere; color: var(--muted) }
+.python-cell img { max-width: 100%; height: auto }

@@ -1,0 +1,57 @@
+.qm-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .64rem;
+  color: var(--muted);
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+  border-top: 2px solid var(--cyan);
+  padding-top: .7rem;
+}
+.qm-chart :is(label, b) { color: var(--text) }
+.qm-chart label { display: flex; gap: .5rem; align-items: center }
+.qm-chart :is(button, select) { min-height: 44px; min-width: 44px; border-radius: 2px }
+.qm-chart :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px }
+.qm-chart svg[role] { background: var(--raised) }
+.qm-chart .qc-tools { display: flex; flex-wrap: wrap; gap: .4rem }
+.qm-chart .qc-analysis { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem }
+.qm-chart svg[role=slider] { min-width: 0; width: 100%; max-width: 100% }
+.qm-chart > .qc-tools button::before {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  border-top: 2px solid;
+  margin-right: .35rem;
+  vertical-align: middle;
+}
+.qm-chart > .qc-tools button:not(:first-child)::before { border-top-style: dashed }
+.qm-chart .qc-tools .qc-bands[aria-pressed=true] { color: var(--violet) }
+.qm-chart .qc-tools button.qc-cost[aria-pressed=true] { color: var(--text) }
+.qc-quotes, .qc-studies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: .6rem;
+}
+.qm-chart .qc-quotes {
+  grid-template-columns: repeat(auto-fit, minmax(min(6.2rem, 100%), 1fr));
+  font-family: var(--mono);
+  font-size: .76rem;
+}
+.qc-quotes b { display: block }
+.qc-panel {
+  display: grid;
+  gap: .6rem;
+  padding: .8rem;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--violet);
+}
+.qc-panel strong { color: var(--violet); text-transform: uppercase }
+.qc-studies > div { background: var(--panel); padding: .7rem }
+.qc-studies p { margin-top: .35rem }
+.qc-meter { background: var(--border); margin-top: .45rem }
+.qc-meter div { background: var(--cyan); height: 4px }
+.qm-chart-lessons a { padding-block: .65rem; font-size: .9rem; text-decoration: underline }
+@media (prefers-reduced-motion: reduce) {
+  .qm-chart *, .qm-chart-lessons a { animation: none; transition: none }
+}

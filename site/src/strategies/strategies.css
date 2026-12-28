@@ -1,0 +1,142 @@
+.st-page {
+  width: min(100%, 66rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  overflow-wrap: anywhere;
+  accent-color: var(--accent);
+}
+.st-page { --route: var(--cyan); }
+.st-mast, .st-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 26%; column-gap: 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border); border-left: 4px solid var(--route);
+  background: linear-gradient(90deg, var(--panel) 58%, transparent),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px, var(--panel);
+}
+.st-page :is(.st-mast,.st-hero) > :not(svg) { grid-column: 1; animation: rise .32s both; }
+.st-page :is(.st-mast,.st-hero) .st-shape { grid-area: 1 / 2 / 5; width: 90%; margin: auto; stroke-width: 1.4; }
+.st-mast p, .st-hero p { font-size: 1.18rem; margin-block: .5rem; color: var(--muted); }
+.st-return, .st-filter-panel label { font: 600 .85rem/1.5 var(--mono); color: var(--cyan); }
+.st-filter-panel select { font: 1rem/1.4 'Atkinson Hyperlegible', sans-serif; }
+.st-filter-panel .st-tools { border-top: 1px solid var(--border); padding-top: .75rem; }
+.st-page > section > p { max-width: 72ch; line-height: 1.6; margin-block: .65rem 1.25rem; }
+.st-page :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.st-page :is(button, select) { min-height: 44px; white-space: normal; }
+.st-page button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.st-filters, .st-sim {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+}
+.st-filters label, .st-sim > div { min-width: 0; }
+.st-filters select { display: block; width: 100%; margin-top: .35rem; }
+.st-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+.st-tools label { display: flex; align-items: center; gap: .5rem; min-height: 44px; margin-right: auto; }
+.st-tools input { width: 1.2rem; height: 1.2rem; }
+.st-page .st-line { border: 1px solid var(--border); background: var(--panel); }
+.st-line > header {
+  display: flex; align-items: center; gap: 1rem; padding: .7rem 1rem;
+  background: color-mix(in srgb, var(--route) 8%, var(--panel)); border-left: 4px solid var(--route);
+}
+.st-line > header span { font: 600 .8rem var(--mono); color: var(--route); white-space: nowrap; }
+.st-line > header h2 { font-size: 1.8rem; }
+.st-shape { width: 5.2rem; margin-left: auto; overflow: visible; fill: none; stroke: var(--route); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.st-shape path { stroke-dasharray: 1; }
+[data-reveal=shown] .st-shape path, :is(.st-hero,.st-mast) .st-shape path { animation: st-trace .6s ease-out both; }
+@keyframes st-trace { from { stroke-dashoffset: 1 } }
+.st-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3rem); --wash: color-mix(in srgb, var(--route) 9%, var(--panel)); --deep: color-mix(in srgb, var(--route) 18%, var(--bg)); }
+@supports (color: oklch(from red l c h)) {
+  .st-detail { --wash: oklch(from var(--route) .262 calc(c * .36) h); --deep: oklch(from var(--route) .33 calc(c * .62) h); }
+  [data-theme=light] .st-detail { --wash: oklch(from var(--route) .945 calc(c * .32) h); --deep: oklch(from var(--route) .87 calc(c * .75) h); }
+}
+.st-detail section > p { max-width: 70ch; font-size: 1.08rem; line-height: 1.65; margin: 0 0 .9rem; }
+.st-detail h2 { margin-bottom: .7rem; }
+.st-hero .muted { font: .85rem/1.6 var(--mono); border-top: 1px solid var(--border); padding-top: .7rem; }
+.st-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.st-story { padding: 1.25rem clamp(1rem, 3vw, 2rem); border-radius: 1rem; background: var(--wash); }
+.st-story p:last-child { margin: 0; }
+.st-rules { counter-reset: rule; display: grid; gap: .8rem; margin: 1rem 0; padding: 0; list-style: none; }
+.st-rules li { counter-increment: rule; position: relative; padding: 1rem 1.2rem 1rem 4rem; border: 1px solid var(--border); border-radius: .9rem; background: var(--panel); }
+.st-rules li::before { content: counter(rule, decimal-leading-zero); position: absolute; left: 1.1rem; top: 1rem; color: var(--route); font: 600 1rem/1.6 var(--mono); }
+.st-rules h3 { font-size: 1.4rem; }
+.st-rules p { margin: .3rem 0 0; line-height: 1.6; }
+.st-walk { counter-reset: line; display: grid; gap: .55rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+.st-walk li { counter-increment: line; padding: .7rem 1rem; border: 1px solid var(--border); border-radius: .7rem; background: var(--panel); }
+.st-walk li::before { content: counter(line); margin-right: .8rem; color: var(--accent); font: bold .95rem var(--mono); }
+.st-limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.st-limits > div { padding: 1.2rem; border-top: 4px solid var(--orange); border-radius: .4rem .4rem .9rem .9rem; background: var(--panel); }
+.st-limits h2 { font-size: 1.5rem; }
+.st-limits p { line-height: 1.6; }
+.st-choice[data-state=right] { background: color-mix(in srgb, var(--accent) 20%, var(--panel)); animation: st-pop .4s; }
+.st-choice[data-state=wrong] { border-color: var(--orange) !important; color: var(--orange) !important; animation: st-shake .42s; }
+@keyframes st-pop { 40% { scale: 1.05 } }
+@keyframes st-shake { 20%, 60% { translate: -7px } 40%, 80% { translate: 7px } }
+.st-stop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem .6rem 1.1rem 3.3rem;
+  position: relative;
+  color: var(--text);
+  text-decoration: none;
+}
+.st-stop::before, .st-stop::after {
+  content: "";
+  position: absolute;
+  left: 1.15rem;
+  transform: translateX(-50%);
+}
+.st-stop::before { top: 0; bottom: 0; width: 4px; background: var(--route); }
+.st-stop:last-child::before { bottom: 50%; }
+.st-stop::after {
+  background: var(--bg);
+  border: 3px solid var(--muted);
+  border-radius: 50%;
+  width: .9rem;
+  height: .9rem;
+}
+.st-stop { border-top: 1px solid var(--border); transition: background .2s; }
+.st-stop::after { transition: background .2s, border-color .2s, scale .25s; }
+.st-stop > span { transition: translate .25s; }
+.st-stop:is(:hover, :focus-visible) { background: var(--raised); text-decoration: none; }
+.st-stop:is(:hover, :focus-visible)::after { background: var(--route); border-color: var(--text); scale: 1.25; }
+.st-stop:is(:hover, :focus-visible) > span { translate: 6px; }
+.st-stop strong { font: 600 1.45rem var(--heading); }
+.st-stop small { margin-left: .6rem; color: var(--accent); font-family: var(--mono); }
+.st-stop > span { font-size: 1.5rem; color: var(--accent); }
+.st-formula {
+  font: .95rem var(--mono);
+  border-left: 4px solid var(--accent);
+  padding: .85rem 1rem;
+  background: var(--panel);
+}
+.st-detail :is(.st-story,.st-rules li,.st-walk li,.st-limits > div), .st-stop::after { border-radius: 2px; }
+.st-story { border-left: 3px solid var(--route); }
+.st-rules { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.st-experiment { border-top: 3px solid var(--cyan); }
+.st-sim { grid-template-columns: 3fr 2fr; align-items: center; }
+.st-sim > div { background: var(--bg); border: 1px solid var(--border); padding: 1rem; }
+.st-sim svg { width: 100%; min-width: 0; overflow: visible; fill: var(--muted); font: 13px var(--mono); }
+.st-sim output, .st-sim output span { display: block; margin-bottom: 1rem; }
+.st-sim b { color: var(--accent); font: bold 1.2rem var(--mono); }
+.st-sim input { display: block; width: 100%; margin: 0; height: 44px; padding: 0; cursor: pointer; }
+@media (max-width: 48rem) {
+  .st-page :is(.st-mast,.st-hero) { grid-template-columns: minmax(0,1fr); background: var(--panel); }
+  .st-page .st-shape { display: none; }
+  .st-line > header { gap: .6rem; padding: .7rem; }
+  .st-line > header h2 { font-size: 1.45rem; }
+  .st-stop { grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; padding-left: 2.8rem; }
+  .st-stop > span { grid-area: 1 / 2 / 3 / 3; }
+  .st-stop > div:nth-child(2) { font-size: .9rem; }
+  .st-sim { grid-template-columns: minmax(0, 1fr); }
+}

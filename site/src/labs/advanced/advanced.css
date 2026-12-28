@@ -1,0 +1,33 @@
+.adv-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+.adv-lab :is(p, figure, dl, dd) { margin: 0; }
+.adv-lab :is(.adv-controls, dl) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .7rem;
+}
+.adv-lab label { display: grid; gap: .25rem; min-width: 0; }
+.adv-lab label span, .adv-lab .adv-key, .adv-lab .adv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .8rem;
+  align-items: center;
+}
+.adv-lab label span { justify-content: space-between; }
+.adv-lab :is(input, select, button) { max-width: 100%; min-width: 0; box-sizing: border-box; }
+.adv-lab input[type=range] { width: 100%; margin: 0; padding: 0; height: 2rem; accent-color: var(--accent); }
+.adv-lab :is(b, dd) { font-family: var(--mono); color: var(--accent); }
+.adv-lab :is(dl > div, figure) { background: var(--bg); border: 1px solid var(--border); border-radius: .6rem; padding: .7rem; }
+.adv-lab :is(dt, .adv-key) { color: var(--muted); font-size: .9rem; }
+.adv-lab dd { font-size: 1.1rem; }
+.adv-lab figure svg { display: block; width: 100%; max-width: 34rem; margin: .4rem auto; }
+.adv-lab .adv-dot { transition: cx .32s, cy .32s; }
+.adv-lab svg text { font: 13px var(--mono); fill: var(--muted); }
+.adv-lab .adv-key span::before { content: ''; display: inline-block; width: 1.2rem; border-top: 3px solid var(--accent); vertical-align: middle; margin-right: .4rem; }
+.adv-lab .adv-key span + span::before { border-top: 3px dashed var(--blue); }
+.adv-lab .adv-key span + span b { color: var(--blue); }

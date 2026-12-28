@@ -1,0 +1,92 @@
+.workspace { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: 100vh }
+.workspace-content { min-width: 0; background: radial-gradient(ellipse at 68% 0, color-mix(in srgb, var(--cyan) 5%, transparent), transparent 50rem) }
+.workspace-rail {
+  display: flex; flex-direction: column; min-width: 0; gap: 1.15rem; height: 100dvh;
+  position: sticky; top: 0; z-index: 14; padding: 1.45rem .8rem 1rem;
+  background: var(--rail); border-right: 1px solid var(--border);
+}
+.workspace-brand, .workspace-brand:hover {
+  display: inline-flex; align-items: center; gap: .62rem; width: fit-content; margin: 0 .45rem 1.5rem;
+  color: var(--text); text-decoration: none; font: 700 1.85rem/.95 var(--heading); white-space: nowrap;
+}
+.workspace-brand > img { flex: 0 0 34px; transition: rotate .35s ease, filter .3s ease }
+.workspace-brand:hover > img { rotate: -9deg; filter: drop-shadow(0 0 9px #bdff7344) }
+.workspace-brand > span > span { color: var(--accent) }
+.rail-caption { margin: 0 .7rem -.55rem; font: 400 .64rem/1.2 var(--mono); color: var(--muted); letter-spacing: .16em; text-transform: uppercase }
+.workspace-rail nav { display: grid; gap: .3rem }
+.workspace-rail nav a {
+  position: relative; display: grid; isolation: isolate; grid-template-columns: auto 1fr auto; align-items: center;
+  min-height: 48px; gap: .6rem; padding: 0 .68rem; border: 1px solid transparent;
+  color: var(--muted); font-weight: 700; transition: color .2s ease, background .2s ease;
+}
+.workspace-rail nav a:is(:hover, :focus-visible) { color: var(--text); text-decoration: none; background: var(--raised) }
+.workspace-rail nav a[aria-current] { color: var(--accent) }
+.workspace-rail nav a small { font: 400 .63rem var(--mono); color: var(--muted) }
+.workspace-rail nav i {
+  position: absolute; z-index: -1; inset: -1px; background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); border-left: 3px solid var(--accent);
+}
+.rail-status {
+  display: flex; align-items: flex-start; gap: .55rem; margin-top: auto; padding: .9rem .65rem .2rem;
+  border-top: 1px solid var(--border); color: var(--text); font-size: .85rem; line-height: 1.4;
+}
+.rail-status > span, .signal-status > i {
+  width: 7px; height: 7px; margin-top: .35rem; flex: none; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+  animation: workspace-pulse 2.8s ease-out infinite;
+}
+.rail-status small { display: block; color: var(--muted); font-size: .75rem }
+@keyframes workspace-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 7%, transparent) } }
+.command-bar {
+  position: sticky; top: 0; z-index: 12; border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px);
+}
+.command-inner { display: flex; justify-content: space-between; gap: .6rem; align-items: center; min-height: 64px }
+.command-location { display: flex; align-items: center; gap: .55rem; font: 600 .68rem/1.3 var(--mono); letter-spacing: .11em; text-transform: uppercase }
+.command-location > span:first-child { color: var(--accent); font-size: 1.05rem }
+.command-tools { display: flex; align-items: center; gap: .42rem; min-width: 0 }
+.command-tools button { min-height: 40px; font-size: .89rem; background: var(--panel); color: var(--muted) }
+.command-tools button:is(:hover, [aria-pressed=true]) { color: var(--accent); border-color: var(--accent) }
+.command-tools .command-icon { width: 40px; padding: 0 }
+.command-tools kbd { font: .7rem var(--mono); border: 1px solid var(--border); padding: 3px 4px; margin-left: .8rem }
+.command-tools kbd::before { content: '⌘ K' }
+.workspace-loading { min-height: 72vh; padding-block: 2rem; color: var(--muted) }
+
+@media (max-width: 1050px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) }
+  .workspace-rail {
+    position: relative; height: auto; flex-direction: row; align-items: center; justify-content: space-between;
+    gap: .7rem; padding: .7rem clamp(.75rem, 4vw, 2.2rem); border-right: 0; border-bottom: 1px solid var(--border);
+  }
+  .workspace-brand { margin: 0; font-size: 1.85rem }
+  .rail-caption, .rail-status, .workspace-rail nav small { display: none }
+  .workspace-rail nav { display: flex; gap: .2rem }
+  .workspace-rail nav a { display: flex; padding-inline: .62rem; min-height: 42px; gap: .35rem }
+  .workspace-rail nav i { border-left-width: 1px; border-bottom: 2px solid var(--accent) }
+  .command-inner { min-height: 54px }
+}
+@media (max-width: 1040px) {
+  .workspace-rail { flex-direction: column; align-items: flex-start; gap: .4rem; padding-block: .6rem .5rem }
+  .workspace-brand { font-size: 1.68rem }
+  .workspace-brand > img { width: 30px; height: 30px; flex-basis: 30px }
+  .workspace-rail nav { width: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) }
+  .workspace-rail nav a { flex-direction: column; justify-content: center; gap: .22rem; padding: .25rem 0; min-height: 47px; font-size: clamp(.68rem, 2.6vw, .87rem) }
+  .workspace-rail nav a svg { width: 14px; height: 14px }
+  .command-tools kbd { display: none }
+}
+@media (max-width: 585px) {
+  .workspace-rail nav { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .workspace-rail nav a { min-height: 42px; font-size: .76rem }
+}
+@media (max-width: 590px) {
+  .command-tools .search-open { width: 40px; padding: 0 }
+  .command-tools .search-open > span { display: none }
+}
+@media (max-width: 400px) {
+  .command-location { display: none }
+  .command-inner { justify-content: center }
+  .command-tools { flex: 1; justify-content: space-between }
+}
+@media (max-height: 580px) and (min-width: 1051px) {
+  .workspace-rail { overflow-y: auto }
+}

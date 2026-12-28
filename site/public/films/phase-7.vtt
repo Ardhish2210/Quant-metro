@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:03.870
+Can you price an option without predicting tomorrow?
+
+00:00:04.000 --> 00:00:09.175
+In a model with two outcomes, shares and borrowing can copy both payments.
+
+00:00:09.915 --> 00:00:13.790
+The Black Scholes model extends that pricing idea.
+
+00:00:13.920 --> 00:00:18.495
+Its chance of exercising a call serves pricing, not prediction.
+
+00:00:19.235 --> 00:00:24.410
+Delta estimates how much an option responds to a small share price move.
+
+00:00:24.540 --> 00:00:28.315
+Delta itself changes, so protection can drift.
+
+00:00:29.055 --> 00:00:32.205
+Past prices tell us how much prices moved.
+
+00:00:32.335 --> 00:00:38.110
+Implied volatility is the amount of variation that fits today’s option price.
+
+00:00:38.850 --> 00:00:43.275
+A call and a put together can benefit from movement either way.
+
+00:00:43.405 --> 00:00:46.180
+Small moves may cover neither premium.
+
+00:00:46.920 --> 00:00:50.420
+What happens when we combine investments instead?
+
+00:00:50.550 --> 00:00:54.900
+If their swings partly offset each other, the mix can be steadier.
+
+00:00:55.640 --> 00:00:58.790
+Beta measures sensitivity to the market.
+
+00:00:58.920 --> 00:01:03.995
+Start with the market estimate, then give uncertain personal views less weight.
+
+00:01:04.735 --> 00:01:07.560
+Equal money need not mean equal risk.
+
+00:01:07.690 --> 00:01:12.265
+Look beyond a loss threshold and average the worst outcomes too.
+
+00:01:13.005 --> 00:01:17.305
+Kelly sizing asks which bet grows wealth fastest over time.
+
+00:01:17.435 --> 00:01:20.985
+Betting too much can turn favourable odds against you.
+
+00:01:21.725 --> 00:01:25.125
+Two strategies may soften each other’s losses.
+
+00:01:25.255 --> 00:01:30.930
+If they start moving together, yesterday’s comfortable mix can become much riskier.
+
+00:01:31.670 --> 00:01:34.570
+Can a model anticipate those moves?
+
+00:01:34.700 --> 00:01:40.225
+Give it clues available today and use tomorrow’s result as the answer for training.
+
+00:01:40.965 --> 00:01:43.690
+Some answers take a week to arrive.
+
+00:01:43.820 --> 00:01:48.345
+Remove training examples that need prices from the test period.
+
+00:01:49.085 --> 00:01:54.385
+For a race between two price levels, the first one reached decides the outcome.
+
+00:01:54.515 --> 00:01:57.340
+A later reversal cannot change it.
+
+00:01:58.080 --> 00:02:04.505
+A model that reads prices in order can learn which earlier clues to remember and which to forget.
+
+00:02:05.245 --> 00:02:09.295
+In the order queue, a market maker might buy but never sell.
+
+00:02:09.425 --> 00:02:13.375
+Falling prices can then wipe out the expected spread.
+
+00:02:14.115 --> 00:02:17.990
+Splitting a large order spreads its impact over time.
+
+00:02:18.120 --> 00:02:22.420
+Equal time slots need not contain equal trading volume.
+
+00:02:23.160 --> 00:02:26.910
+Searching for related shares creates another problem.
+
+00:02:27.040 --> 00:02:32.940
+Each new share adds a possible pairing with every earlier share, inviting chance matches.
+
+00:02:33.680 --> 00:02:36.705
+Even a genuine relationship can change.
+
+00:02:36.835 --> 00:02:41.660
+A model that doubts its old estimate gives fresh information more weight.
+
+00:02:42.400 --> 00:02:47.025
+Across many shares, common movements can reveal a shared influence.
+
+00:02:47.155 --> 00:02:50.330
+The numbers alone cannot tell us its cause.
+
+00:02:51.070 --> 00:02:53.845
+Momentum looks at past price moves.
+
+00:02:53.975 --> 00:02:56.650
+For carry, ask a different question.
+
+00:02:56.780 --> 00:02:59.930
+What would you earn or pay if prices stood still?

@@ -1,0 +1,17 @@
+SVOX Pico
+Copyright (C) 2008-2009 SVOX AG, Baslerstr. 30, 8048 Zuerich, Switzerland
+Copyright (C) 2009 The Android Open Source Project
+FFT adapted from Takuya OOURA, Copyright 1996-2001.
+
+svoxpico.js and svoxpico.wasm: @echogarden/svoxpico-wasm 0.2.0
+https://github.com/echogarden-project/svoxpico-wasm
+Apache License, Version 2.0 (see LICENSE).
+
+Original SVOX US English text analysis and LH0 voice resources:
+https://android.googlesource.com/platform/external/svox/+/refs/heads/main/pico/lang/
+en-US_ta.bin      943f57ebab9c7a6a389430da3477419eeda40806
+en-US_lh0_sg.bin  b2dfc3949b4b761f5f3b66e749428a2e1e8d50c3
+Distributed unchanged. These resources are reported as Apache 2.0 but
+published only in binary form; Debian identifies them as redistributable
+and classifies them separately due to the absence of source.
+https://sources.debian.org/src/svox/ (debian/copyright)

@@ -1,0 +1,15 @@
+.order-book { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem }
+.order-book .row:first-child { justify-content: space-between }
+.order-book input { width: 5.5rem }
+.order-book table { border-collapse: collapse; table-layout: fixed; background: var(--bg); font: clamp(.7rem, 2vw, 1rem) var(--mono); text-align: center }
+.order-book :is(td,th) { padding: .8rem 0; position: relative; border-bottom: 1px solid var(--border) }
+.order-book :is(td,th):nth-child(-n+2), .order-book button:first-of-type { color: var(--blue) }
+.order-book :is(td,th):nth-child(n+3), .order-book button:nth-of-type(2) { color: var(--orange) }
+.order-book td span { position: absolute; inset: 18% auto 18% 0; background-color: currentColor; opacity: .2; transition: width .55s cubic-bezier(.3, .8, .3, 1) }
+.order-book td b { position: relative; font-weight: 400; color: var(--text) }
+.book-hit { position: absolute; inset: 0; animation: flash .8s both }
+.book-message { display: inline-block; animation: rise .35s both }
+.order-book td:first-child span { left: auto; right: 0 }
+.order-book [role=status] { border-left: .2rem solid var(--accent); padding-left: 1rem }
+.order-book b { font-family: var(--mono) }
+.order-book small { color: var(--muted) }

@@ -1,0 +1,62 @@
+import { expect, test } from '@playwright/test'
+
+test('light theme survives reload', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Switch to light mode' }).click()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expect(page.getByRole('button', { name: 'Switch to dark mode' })).toBeVisible()
+})
+
+test('Escape dismisses course search and a new search opens a lesson', async ({ page }) => {
+  await page.goto('/')
+  const open = page.getByRole('button', { name: 'Search course' })
+  const dialog = page.getByRole('dialog', { name: 'Search course' })
+  await open.click()
+  await expect(dialog.getByRole('searchbox')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await open.click()
+  await dialog.getByRole('searchbox').fill('bid-ask spread')
+  await expect(dialog.getByText('Top results')).toBeVisible()
+  await dialog.getByRole('link', { name: 'The bid-ask spread Lesson' }).click()
+  await expect(dialog).toBeHidden()
+  await expect(page).toHaveURL('/#/learn/spread')
+})
+
+test('glossary letters jump within the current page, including by keyboard', async ({ page }) => {
+  await page.goto('/#/reference')
+  const letter = page.getByRole('navigation', { name: 'Jump to letter' }).getByRole('link', { name: 'S', exact: true })
+  await letter.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#terms-S')).toBeFocused()
+  await expect(page.locator('#terms-S')).toBeInViewport()
+  await expect(page.getByRole('heading', { name: 'Glossary' })).toBeAttached()
+})
+
+test('reference filters glossary entries and switches to formulas', async ({ page }) => {
+  await page.goto('/#/reference')
+  const search = page.getByRole('searchbox', { name: 'Search Glossary' })
+  await search.fill('unmatchedtermxyz')
+  await expect(page.getByRole('button', { name: 'Clear search' })).toBeVisible()
+  await search.fill('Bid-ask spread')
+  await expect(page.getByRole('heading', { name: 'Bid-ask spread' })).toBeVisible()
+  await page.getByRole('link', { name: 'Formulas' }).click()
+  await expect(page.getByRole('heading', { name: 'Formulas' })).toBeVisible()
+  const formulas = page.getByRole('searchbox', { name: 'Search Formulas' })
+  await expect(formulas).toHaveValue('Bid-ask spread')
+  await formulas.clear()
+  await expect(page.getByRole('region', { name: / formula$/ }).first()).toBeVisible()
+})
+
+test('rating a flashcard schedules it and advances the deck', async ({ page }) => {
+  await page.goto('/#/cards')
+  const card = page.getByRole('heading', { level: 2 })
+  const term = await card.innerText()
+  await page.getByRole('button', { name: 'Show answer' }).click()
+  await page.getByRole('button', { name: /Easy · In 7 days/ }).click()
+  await expect(card).not.toHaveText(term)
+  await page.reload()
+  await expect(page.getByText(/^1 scheduled ·/)).toBeVisible()
+  await expect(card).not.toHaveText(term)
+})

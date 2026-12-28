@@ -1,0 +1,269 @@
+.roadmap-dashboard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.15rem }
+.boarding {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(1.3rem, 3.2vw, 3rem) clamp(1rem, 3vw, 2.8rem) 0;
+  gap: clamp(1.15rem, 2.5vw, 2.6rem);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse at 86% 13%, color-mix(in srgb, var(--violet) 12%, transparent), transparent 50%),
+    radial-gradient(ellipse at 0% 50%, color-mix(in srgb, var(--cyan) 7%, transparent), transparent 75%),
+    var(--panel);
+}
+.boarding::before {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(90deg, var(--grid) 1px, transparent 1px), linear-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px; mask-image: radial-gradient(ellipse at 90% 30%, #000 10%, transparent 92%);
+  pointer-events: none;
+}
+.boarding::after {
+  content: ''; position: absolute; inset: 0 0 auto; height: 2px; opacity: .8; pointer-events: none;
+  background: linear-gradient(90deg, var(--accent) 0 13%, var(--cyan), transparent 60%, var(--violet) 92%);
+  transform-origin: left; animation: fill 1.3s cubic-bezier(.15, .55, .25, 1) both;
+}
+.boarding-copy { display: flex; flex-direction: column; justify-content: center; gap: 1rem; padding-block: .6rem }
+.boarding-copy > * { animation: rise .55s both }
+.boarding-copy > :nth-child(2) { animation-delay: .08s }
+.boarding-copy > :nth-child(3) { animation-delay: .15s }
+.boarding-copy > :nth-child(4) { animation-delay: .23s }
+.boarding-copy .eyebrow { display: flex; align-items: center; gap: .55rem; font-size: .68rem }
+.boarding h1 { font-size: clamp(3.2rem, 6.05vw, 6.5rem); line-height: .96; letter-spacing: -.025em; text-wrap: initial }
+.boarding h1 span { color: var(--accent) }
+.boarding-copy p { max-width: 32ch; color: var(--muted); font-size: clamp(1.03rem, 1.5vw, 1.24rem); line-height: 1.48 }
+.board-actions { margin-top: .35rem; gap: .55rem }
+.board-actions .action { min-height: 46px; gap: .7rem; padding-inline: .85rem }
+.board-secondary { color: var(--text); background: transparent }
+
+.signal-board {
+  align-self: center; min-width: 0; position: relative;
+  border: 1px solid color-mix(in srgb, var(--trace-tone) 33%, var(--border));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--trace-tone) 5%, var(--bg)), var(--bg) 67%);
+  padding: .8rem clamp(.8rem, 1.8vw, 1.3rem) .9rem;
+  box-shadow: 0 16px 35px #06120d26;
+  display: grid; gap: .52rem;
+  transition: border-color .35s ease, box-shadow .35s ease;
+  animation: rise .55s .17s both;
+}
+.signal-board::before, .signal-board::after {
+  position: absolute; content: ''; width: 10px; height: 10px; border: 1px solid var(--trace-tone); pointer-events: none;
+}
+.signal-board::before { inset: -1px auto auto -1px; border-right: 0; border-bottom: 0 }
+.signal-board::after { inset: auto -1px -1px auto; border-left: 0; border-top: 0 }
+.signal-board:hover { box-shadow: 0 12px 40px color-mix(in srgb, var(--trace-tone) 8%, transparent) }
+.signal-cap, .signal-scrub > span { font: 400 .64rem/1.35 var(--mono); letter-spacing: .075em; text-transform: uppercase; color: var(--muted) }
+.signal-cap, .signal-readout { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-width: 0 }
+.signal-cap { padding-bottom: .6rem; border-bottom: 1px solid var(--border) }
+.signal-status { display: inline-flex; align-items: center; gap: .45rem; color: var(--text) }
+.signal-status > i { margin: 0; background: var(--trace-tone) }
+.signal-readout p { color: var(--muted); font-size: .85rem }
+.signal-readout strong { display: block; font: 600 clamp(1.65rem, 3vw, 2.65rem)/1.1 var(--mono); letter-spacing: -.07em }
+.signal-change { text-align: right }
+.signal-change b { color: var(--trace-tone); font: 600 .88rem/1.3 var(--mono) }
+.signal-change small { display: block; color: var(--muted); font-size: .73rem }
+.signal-plot { position: relative; isolation: isolate; }
+.signal-plot::before {
+  position: absolute; z-index: -1; content: ''; inset: 0; pointer-events: none;
+  background: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 16.666% 25%; border-bottom: 1px solid var(--grid);
+}
+.signal-plot::after {
+  position: absolute; content: ''; inset: 0; pointer-events: none; opacity: .7;
+  background: linear-gradient(90deg, transparent 34%, color-mix(in srgb, var(--trace-tone) 12%, transparent) 50%, transparent 66%);
+  animation: signal-sweep 6s ease-in-out infinite;
+}
+.signal-plot svg { display: block; width: 100%; height: clamp(100px, 13vw, 177px); overflow: visible; cursor: crosshair }
+.signal-series > path:first-child { animation: signal-area .9s .2s both }
+.signal-path { fill: none; stroke: var(--trace-tone); stroke-width: 2; stroke-dasharray: 1; animation: signal-trace .9s ease-out both }
+.signal-guide { stroke: var(--muted); opacity: .5; stroke-dasharray: 3 4 }
+.signal-ring { fill: var(--trace-tone); opacity: .2; transform-origin: center; transform-box: fill-box; animation: signal-ripple 2.5s ease-out infinite }
+.signal-point { fill: var(--trace-tone); stroke: var(--bg); stroke-width: 1.5 }
+.signal-scrub { display: flex; justify-content: space-between; align-items: center; gap: .8rem; min-height: 30px }
+.signal-scrub > span { flex-shrink: 0 }
+.signal-scrub input { margin: 0; width: min(60%, 13rem); height: 30px; accent-color: var(--trace-tone) }
+.signal-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem }
+.signal-modes button { min-height: 38px; padding: .3rem .1rem; font: 600 clamp(.64rem, 1.3vw, .75rem)/1.25 var(--mono); color: var(--muted) }
+.signal-modes button[aria-pressed=true] {
+  color: var(--trace-tone); border-color: var(--trace-tone);
+  background: color-mix(in srgb, var(--trace-tone) 10%, var(--panel));
+}
+.signal-note { font-size: .86rem; line-height: 1.35; color: var(--muted) }
+.signal-board[data-away] :is(.signal-status i, .signal-ring),
+.signal-board[data-away] .signal-plot::after { animation-play-state: paused }
+@keyframes signal-trace { from { stroke-dashoffset: 1 } }
+@keyframes signal-area { from { opacity: 0 } }
+@keyframes signal-ripple { 0%, 24% { scale: .8; opacity: .32 } 85%, 100% { scale: 1.6; opacity: 0 } }
+@keyframes signal-sweep { 0% { transform: translateX(-55%); opacity: 0 } 15%, 50% { opacity: .8 } 75%, 100% { transform: translateX(55%); opacity: 0 } }
+
+.journey-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr); border-block-start: 1px solid var(--border) }
+.journey-facts > div {
+  display: flex; gap: .7rem; align-items: center; padding: .72rem .8rem; min-width: 0;
+  border-inline-end: 1px solid var(--border);
+}
+.journey-facts > div:first-child { padding-inline-start: 0 }
+.journey-facts > div svg { color: var(--cyan); flex-shrink: 0 }
+.journey-facts > div:nth-child(2) svg { color: var(--violet) }
+.journey-facts > div:nth-child(3) svg { color: var(--copper) }
+.journey-facts strong { display: block; font: 600 clamp(1.15rem, 2.3vw, 1.55rem)/1.2 var(--mono) }
+.journey-facts > div > div > span { color: var(--muted); font-size: .85rem }
+.course-meter, .course-meter:hover { align-self: center; padding: .7rem 0 .7rem .8rem; color: var(--text); font-size: .86rem }
+.course-meter > span { display: flex; justify-content: space-between; gap: .35rem; flex-wrap: wrap }
+.course-meter b { font: 600 .8rem/1.5 var(--mono); color: var(--accent) }
+.course-meter progress { display: block; appearance: none; background: var(--raised); height: 5px; width: 100%; margin-top: .45rem; border: 0 }
+.course-meter progress::-webkit-progress-bar { background: var(--raised) }
+.course-meter progress::-webkit-progress-value { background: var(--accent) }
+.course-meter progress::-moz-progress-bar { background: var(--accent) }
+
+.map-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-top: .8rem }
+.map-heading h2 { font-size: clamp(2.4rem, 4vw, 3.5rem); font-weight: 700 }
+.view-toggle { display: flex; gap: .25rem; padding: .23rem; border: 1px solid var(--border); background: var(--panel) }
+.view-toggle button { min-height: 36px; padding: .3rem .75rem; color: var(--muted); border-color: transparent; font-size: .88rem }
+.view-toggle button[aria-pressed=true] { color: var(--accent); background: var(--raised); border-color: var(--border) }
+.metro-layout { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr); align-items: stretch; gap: .8rem }
+.metro, .phase-panel, .course-list { min-width: 0; border: 1px solid var(--border); background: var(--panel) }
+.metro {
+  --map-surface: color-mix(in srgb, var(--bg) 73%, var(--panel));
+  min-height: 375px; display: grid; grid-template-rows: 36px minmax(0, 1fr) 52px;
+  position: relative; isolation: isolate;
+}
+.metro-cap {
+  display: flex; justify-content: space-between; align-items: center; padding-inline: 1rem;
+  font: 400 .65rem var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.metro-window { position: relative; min-height: 0; overflow: auto; scrollbar-width: thin; background: var(--map-surface) }
+.metro-world { position: relative; container-type: inline-size }
+.tracks { position: absolute; width: 100%; height: 100%; color: var(--muted) }
+.track-glow { opacity: .15; stroke-width: 9px }
+.track-line { transition: stroke-width .3s }
+[data-theme=light] .track-line, [data-theme=light] .track-stop circle:not(.hit) { filter: brightness(.63) }
+.track-signal {
+  fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-dasharray: .1 34;
+  opacity: .8; animation: metro-signal 1.6s linear infinite;
+}
+@keyframes metro-signal { to { stroke-dashoffset: -34.1 } }
+.track-stop .hit { fill: transparent }
+.track-stop circle { transition: r .2s, fill .2s }
+.track-stop:hover circle:not(.hit) { stroke: var(--text); fill: var(--text); r: 5px }
+.fresh .track-stop { transform-box: fill-box; transform-origin: center; animation: arrive .4s calc(.3s + var(--delay)) both }
+.map-node {
+  --diameter: clamp(25px, 4.7cqw, 39px); position: absolute; translate: -50% -50%;
+  padding: 0; min-height: 0; width: var(--diameter); height: var(--diameter); border: 0;
+  font: 600 clamp(.66rem, 2.2cqw, .96rem) var(--mono); color: var(--on-signal); background: transparent;
+}
+.map-node > span { display: grid; place-items: center; width: 100%; height: 100%; background: var(--line); border: 2px solid var(--map-surface); transition: box-shadow .2s ease, rotate .2s ease }
+.map-node:is([aria-pressed=true], :hover) > span { box-shadow: 0 0 0 1px var(--line), 0 0 14px color-mix(in srgb, var(--line) 32%, transparent) }
+.map-node:focus-visible { z-index: 4 }
+.map-node strong {
+  position: absolute; top: calc(100% + 6px); left: 50%; translate: -50%;
+  color: var(--text); white-space: nowrap; padding: .1rem .25rem;
+  background: var(--map-surface); font: 700 clamp(.64rem, 2.3cqw, .95rem)/1.15 'Atkinson Hyperlegible', sans-serif;
+}
+.map-node[aria-pressed=true] strong { color: var(--text); border-bottom: 1px solid var(--line) }
+.fresh .map-node { animation: metro-node .4s var(--delay) both }
+@keyframes metro-node { from { opacity: .48; scale: .78 } }
+.metro-train { position: absolute; translate: -50% calc(-100% - 12px); z-index: 2 }
+.metro-train[data-first] { translate: -50% calc(-100% - 23px) }
+.metro-train a {
+  position: relative; display: grid; place-items: center; width: 28px; height: 24px; border-radius: 2px;
+  background: var(--line); color: var(--on-signal); animation: metro-train-sway 2.6s ease-in-out infinite;
+}
+.metro-train a::after { content: ''; position: absolute; bottom: -3px; width: 7px; height: 7px; background: var(--line); rotate: 45deg }
+@keyframes metro-train-sway { 50% { translate: 0 -3px } }
+.metro[data-away] :is(.track-signal, .metro-train a) { animation-play-state: paused }
+.map-tip {
+  position: absolute; z-index: 5; padding: .4rem .55rem; max-width: 15rem; background: var(--text);
+  color: var(--bg); font-size: .82rem; font-weight: 700; line-height: 1.3; pointer-events: none;
+  translate: -50% calc(-100% - 12px);
+}
+.map-tip[data-edge=left] { translate: -10% calc(-100% - 12px) }
+.map-tip[data-edge=right] { translate: -90% calc(-100% - 12px) }
+.map-tip[data-under] { translate: -50% 12px }
+.map-tools { display: flex; align-items: center; gap: .65rem; padding: .3rem .7rem; border-top: 1px solid var(--border) }
+.map-tools > span { display: flex; align-items: center; gap: .3rem; font-size: .76rem; color: var(--muted) }
+.map-tools > span svg { color: var(--accent) }
+.map-tools i { width: 8px; height: 8px; border: 1px solid var(--muted); border-radius: 50% }
+.map-tools i.filled { background: var(--text); border-color: var(--text) }
+.map-tools > div { display: flex; gap: .25rem; margin-left: auto }
+.map-tools button { width: 32px; min-height: 34px; padding: 0; font-size: 1.15rem }
+
+.phase-panel { height: 100%; padding: 1rem; border-top: 2px solid var(--line); display: flex; flex-direction: column }
+.phase-meta, .phase-meta > span, .phase-count { display: flex; align-items: center; gap: .35rem }
+.phase-meta, .phase-count { justify-content: space-between; color: var(--muted); font-size: .78rem }
+.phase-tag { color: var(--line); padding: .25rem .4rem; border: 1px solid color-mix(in srgb, var(--line) 38%, var(--border)); font: 600 .68rem var(--mono); text-transform: uppercase }
+.phase-panel h3 { font-size: 1.65rem; margin: .62rem 0; text-wrap: pretty }
+.phase-panel h3 a, .phase-panel li a { color: var(--text) }
+.phase-count span:last-child, .phase-panel .stop-id { font: 600 .71rem var(--mono) }
+.phase-strip { display: flex; gap: 3px; margin-top: .38rem }
+.phase-strip span { flex: 1; height: 4px; background: var(--border) }
+.phase-strip .done { background: var(--line); transform-origin: left; animation: fill .5s calc(var(--i) * 40ms) both }
+.phase-panel ol { flex: 1; padding: 0; list-style: none; margin: .58rem 0 }
+.phase-panel li { position: relative }
+.phase-panel li:not(:last-child)::before { content: ''; position: absolute; left: 11px; top: 50%; height: 100%; width: 1px; background: var(--border) }
+.phase-panel li a { min-height: 40px; display: flex; align-items: center; gap: .55rem; padding-block: .32rem; font-size: .9rem; line-height: 1.25 }
+.phase-panel .stop-id { flex: none; width: 23px; height: 23px; display: grid; place-items: center; position: relative; border: 1px solid var(--border); background: var(--panel); color: var(--muted) }
+.phase-panel .up-next a, .phase-panel .all-lessons { color: var(--line); font-weight: 700 }
+.phase-panel :is(.up-next, .done) .stop-id { background: var(--line); color: var(--on-signal); border-color: var(--line) }
+.phase-panel .up-next svg { margin-left: auto }
+.all-lessons { display: flex; gap: .45rem; align-items: center; padding-top: .72rem; border-top: 1px solid var(--border); font-size: .89rem }
+.all-lessons svg { transition: translate .2s }
+.all-lessons:hover svg { translate: 5px }
+[data-theme=light] .phase-panel :is(.phase-tag, .up-next a, .all-lessons) { color: var(--text) }
+.phase-swap :is(header, ol, .all-lessons) { animation: rise .34s both }
+.phase-swap li { animation: rise .32s calc(var(--i) * 42ms) both }
+.mobile-line { display: none }
+.course-list { padding: .4rem .9rem }
+.course-list > div { position: relative }
+.course-list > div:not(:last-child) { border-bottom: 1px solid var(--border) }
+.course-list > div > button, .course-list > div > button:not(:disabled):hover {
+  padding: .65rem 0; border: none; width: 100%; background: transparent; gap: .65rem;
+  text-align: left; justify-content: flex-start;
+}
+.course-list button:hover strong { text-decoration: underline }
+.course-list button b { display: grid; place-items: center; flex: 0 0 31px; height: 31px; background: var(--line); color: var(--on-signal); font: 600 .76rem var(--mono) }
+.course-list button strong { font: 600 1.35rem/1.1 var(--heading) }
+.course-list button small { margin-left: auto; font: .7rem var(--mono); color: var(--muted) }
+.course-list button svg { transition: rotate .22s }
+.course-list button[aria-expanded=true] svg { rotate: 180deg }
+.course-list .phase-panel { margin: .1rem 0 .6rem 2.4rem; height: auto; padding: .6rem .5rem .7rem 0; border: none }
+.course-list .phase-panel header { max-width: 32rem }
+
+.practice-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: .7rem }
+.practice-link {
+  --tile-tone: var(--cyan); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: .8rem; padding: 1.15rem; color: var(--text); border: 1px solid var(--border); border-left: 3px solid var(--tile-tone);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--tile-tone) 9%, var(--panel)), var(--panel));
+  transition: background .2s, border-color .2s, translate .2s;
+}
+.practice-link:last-child { --tile-tone: var(--violet) }
+.practice-link > svg, .practice-link .eyebrow { color: var(--tile-tone) }
+.practice-links[data-reveal=waiting] { opacity: .8; translate: 0 7px }
+.practice-link > svg:last-child { transition: translate .2s }
+.practice-link:hover { translate: 0 -3px; text-decoration: none; border-color: var(--tile-tone) }
+.practice-link:hover > svg:last-child { translate: 4px }
+.practice-link h2 { font-size: clamp(1.55rem, 2.6vw, 2rem) }
+.practice-link p { font-size: .9rem; color: var(--muted); margin-top: .25rem }
+
+@media (max-width: 800px) {
+  .metro-layout { grid-template-columns: minmax(0, 1fr) }
+  .metro { min-height: 350px }
+  .phase-panel ol { flex: none }
+}
+@media (max-width: 650px) {
+  .boarding { grid-template-columns: minmax(0, 1fr) }
+  .boarding-copy { padding: 0 }
+  .boarding h1 { font-size: clamp(3rem, 10.2vw, 4.5rem) }
+  .signal-board { gap: .46rem }
+  .signal-plot svg { height: clamp(98px, 29vw, 150px) }
+  .journey-facts { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .journey-facts > div { padding: .55rem .1rem .55rem .52rem; gap: .3rem; align-items: start }
+  .journey-facts > div:nth-child(3) { border-inline-end: 0 }
+  .journey-facts > div svg { width: 13px; height: 13px; margin-top: .2rem }
+  .journey-facts > div > div > span { font-size: .73rem; line-height: 1.2 }
+  .course-meter { grid-column: 1 / -1; padding: .55rem 0 .75rem; border-top: 1px solid var(--border) }
+  .metro-layout, .map-heading .view-toggle { display: none }
+  .mobile-line { display: block }
+  .practice-links { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 345px) {
+  .board-actions .action { padding-inline: .5rem; gap: .35rem; font-size: .9rem }
+}

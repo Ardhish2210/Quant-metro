@@ -1,0 +1,136 @@
+import type { Lesson } from '../../model.ts'
+
+const contracts: Lesson[] = [
+  {
+    id: 'futures-options', phase: 1, lines: [55, 56],
+    title: 'Futures and options: promise or choice?',
+    hook: 'A baker is afraid that wheat will cost more next month. She wants protection. But if wheat gets cheaper, she wants to enjoy that too. Can she have both?',
+    story: 'Your sister will marry in December. You find a wedding hall for ₹2,00,000. You could sign for it in full today. Then you must pay, even if a cheaper hall opens later. Or you could pay a ₹10,000 token. It holds the hall at that price until Sunday. If you find a better one, you walk away. You lose only the token. The first is a promise. The second is a choice.',
+    explain: [
+      'Sometimes you want to fix a price now for something you will buy or sell later. A baker worries about wheat getting dearer. A farmer worries about it getting cheaper. Futures and options are two kinds of contract that help with this. Traders also use them to bet on prices.',
+      'A futures contract is a promise. Both sides agree on a price today and must settle at that price later. An option is a choice. You pay a fee, and you get the right to buy or sell at a fixed price. You do not have to use it.',
+      'The difference matters most when you are wrong. With a promise, your loss keeps growing as the price moves against you. If you buy an option, the most you can lose is the fee, plus trading costs. But you pay that fee even if you never use the choice.',
+    ],
+    words: [
+      ['Futures contract', 'A promise to buy or sell at a price fixed today, on a later date.'],
+      ['Call', 'An option that gives its buyer the right to buy at a fixed price.'],
+      ['Put', 'An option that gives its buyer the right to sell at a fixed price.'],
+      ['Strike', 'The fixed price written into the option.'],
+      ['Premium', 'The fee the option buyer pays to the seller. It is not returned.'],
+      ['Expiry', 'The last day of the contract. After it, the option is gone.'],
+      ['Margin', 'Money you must keep with your broker as a safety deposit against losses.'],
+      ['Moneyness', 'Whether using the option right now would be worth something.'],
+    ],
+    steps: [
+      ['Make a promise with a future', 'The baker needs 10 bags of wheat. She buys a future at ₹50 a bag. The side that agrees to buy is called long. The side that agrees to sell is called short. If wheat goes to ₹58, she gains ₹8 a bag. If it drops to ₹44, she loses ₹6 a bag. She cannot say no, because she promised.'],
+      ['Watch the money move daily', 'With futures, gains and losses are paid each day. If the price falls from ₹50 to ₹48, ₹2 × 10 = ₹20 leaves her account that day. It goes to the other side. This is called marking to market. It is why both sides must keep margin. If it runs low, the broker asks for more or closes the trade.'],
+      ['Buy a choice with a call', 'Now she buys a call instead. The strike is ₹50 and the premium is ₹2 a bag, or ₹20 for 10 bags. If wheat goes to ₹58, she uses her right to buy at ₹50. If wheat drops to ₹44, she ignores the call and buys cheap wheat in the market. She has lost only the ₹20.'],
+      ['Turn it around with a put', 'A farmer has the opposite fear. He buys a put with a strike of ₹50. It gives him the right to sell at ₹50. If wheat falls to ₹44, that right is worth ₹6 a bag before the premium. If wheat rises to ₹58, he forgets the put and sells at the higher price.'],
+      ['Look at the seller’s side', 'Someone must stand on the other side of each option. The seller keeps the premium. In return, the seller must do what the buyer chooses. If wheat goes to ₹58, the call’s seller must still deliver at ₹50 or pay the difference. So the seller’s gain is small and fixed, but the loss can be large.'],
+      ['Learn three labels', 'Compare the price with the strike. If a ₹50 call is used when wheat costs ₹51, it is worth ₹1. It is in the money. At exactly ₹50, it is at the money. At ₹48, nobody would use it, so it is out of the money. For a put, turn this around. A ₹50 put is in the money at ₹48.'],
+    ],
+    lab: 'options', tryIt: 'Leave Leg 1 on Buy call and Strike 1 at 100. The entry debit of 10.4506 is the premium. Move Scenario spot to 120 and read the Expiry number under the chart. It is 9.55. Move it to 90, and the loss is 10.45. Go lower and it does not get worse. Now change Leg 1 to Buy put and compare. Last, set Leg 1 to Buy call, Leg 2 to Sell put, and both strikes to 100. The Expiry line becomes straight, like a promise.',
+    formula: 'Gain on a future you bought = (settlement price − entry price) × units. Value of a call when used = the larger of 0 and price − strike. Value of a put when used = the larger of 0 and strike − price.',
+    formulaWords: 'For a future you bought, take the final price, subtract the price you agreed, and multiply by the number of units. For a call, subtract the strike from the price. If the answer is below zero, the call is worth zero, because you would not use it. For a put, subtract the price from the strike instead. To find your profit, also subtract the premium.',
+    walkthrough: [
+      'The baker has 10 bags, an agreed price of ₹50 and a call premium of ₹2 a bag.',
+      'Wheat ends at ₹44. The future loses (50 − 44) × 10 = ₹60.',
+      'At ₹44 the call is not used. It loses only the premium: 2 × 10 = ₹20.',
+      'Wheat ends at ₹58. The future gains (58 − 50) × 10 = ₹80.',
+      'At ₹58 the call gains (8 − 2) × 10 = ₹60. The choice cost her ₹20 of gain.',
+    ],
+    example: 'Now wheat ends at ₹51. The call is in the money, because she can buy at ₹50. That right is worth ₹1 a bag. But she paid ₹2 a bag. So she still loses ₹1 a bag, or ₹10 in all. She should still use the call, because getting ₹1 back is better than nothing. The future would have gained ₹10. The call breaks even only at 50 + 2 = ₹52.',
+    deeper: 'You can build a promise out of two choices. Buy a call and sell a put with the same strike and expiry. If the price ends higher, you use your call and buy at the strike. If it ends lower, the put’s buyer makes you buy at the strike. Either way, you buy. Before premiums, that is the same as agreeing to buy on that day.\n\nA future is not exactly the same as that pair. A future moves cash each day. A person can be right about the final price and still run out of margin on the way. An option buyer pays the premium at the start and faces no margin calls.\n\nRead the contract details before you compare prices. Check how many units one contract covers, because a ₹2 premium on a large contract is real money. Check when the option can be used. Some can be used on any day and some only at expiry. Check if it ends in cash or in actual delivery of the goods.',
+    trap: 'People think the margin on a future is like the premium on an option, so it is the most they can lose. It is not. Margin is a deposit. If the price moves far enough, you can lose all of it and owe more.',
+    realLife: 'Many broker apps have a page called “Option chain”. The strikes are in the middle. Calls are on one side and puts are on the other. Before you look at any price there, find the lot size, which is the number of units in one contract. Companies also use these contracts to fix fuel, metal or currency costs.',
+    recap: [
+      'A future is a promise. Both sides must settle.',
+      'An option buyer has a choice and pays a premium for it.',
+      'A call is the right to buy. A put is the right to sell.',
+      'In the money does not mean in profit. Subtract the premium first.',
+      'Margin is a deposit. It does not limit your loss.',
+    ],
+    scene: { kind: 'grid', rows: ['Wheat at ₹44', 'Wheat at ₹51', 'Wheat at ₹58'], cols: ['Future', 'Call'], frames: [
+      { say: 'The baker fixes ₹50 a bag for 10 bags. The call costs her ₹20.', cells: [[0, 0], [0, 0], [0, 0]] },
+      { say: 'Wheat drops to ₹44. The promise loses ₹60. The choice loses only ₹20.', cells: [[-60, -20], [0, 0], [0, 0]] },
+      { say: 'Wheat ends at ₹51. The call is in the money but still loses ₹10.', cells: [[-60, -20], [10, -10], [0, 0]] },
+      { say: 'Wheat jumps to ₹58. Both gain. The call earns ₹20 less, because of its fee.', cells: [[-60, -20], [10, -10], [80, 60]] },
+    ] },
+    quiz: [
+      ['The baker wants to be able to say no if wheat gets cheaper. What should she use?', 'A call that she buys', 'A future that she buys', 'A call gives her the right to buy, not a duty. A future also protects her if wheat gets dearer, so it is tempting, but she must settle it even when wheat is cheaper.'],
+      ['Wheat costs ₹48. You hold a call and a put, both with a strike of ₹50. Which one is worth using?', 'The put', 'The call', 'The put lets you sell at ₹50 something that costs ₹48, so it is worth ₹2. The call would make you pay ₹50 for the same thing, so you would not use it.'],
+      ['Your option is in the money. Have you made a profit?', 'Not always, because of the premium', 'Yes, always', 'In the money only means that using it is worth something. If you paid ₹2 and it is worth ₹1, you are still down ₹1. The name makes it sound like a profit.'],
+    ],
+    recall: 'Explain futures and options to a friend with the wedding hall. Then say what the baker pays at the start, what she must do later and what she can lose with each contract.',
+    reading: ['CME: Introduction to Futures', 'https://www.cmegroup.com/education/courses/introduction-to-futures.html', 'A free course from an exchange on contract sizes, margin and daily settlement.'],
+  },
+  {
+    id: 'option-payoffs', phase: 1, lines: [56, 57],
+    title: 'What an option pays you',
+    hook: 'You said the price would go up. It did go up. You bought a call, and you still lost money. How?',
+    story: 'You buy a new phone for ₹20,000. The shop offers cover for the screen at ₹800 a year. If the screen breaks, they pay the ₹5,000 repair. If it does not break, your ₹800 is gone. And if it breaks a day after the cover ends, you get nothing. An option works in a similar way. You pay first. What you get back depends on what happens, and on when.',
+    explain: [
+      'An option’s result is easier to see than to say. So people draw it as a line. The line shows how much you gain or lose at each possible final price. It is called a payoff line. Once you can read one, you can read any option.',
+      'The payoff line is for the last day only. Before that day, the option has a price of its own, and it moves for several reasons. The share moves. Days pass. People grow more or less nervous. Five numbers, called the Greeks, each measure one of these reasons.',
+      'This explains how a person can be right and still lose. The price may rise, but by less than the premium. It may rise after the option has ended. Being right about direction is only one part of it.',
+    ],
+    words: [
+      ['Payoff line', 'A drawing of your gain or loss at every possible final price.'],
+      ['Break-even', 'The final price where you neither gain nor lose, before trading costs.'],
+      ['Time value', 'The part of an option’s price that pays for what could still happen before expiry.'],
+      ['Implied volatility', 'How much movement the option’s price assumes. When people expect bigger moves, options cost more.'],
+      ['The Greeks', 'Five numbers that show what makes an option’s price change.'],
+      ['Assigned', 'When an option seller is told to do what the buyer has chosen.'],
+    ],
+    steps: [
+      ['Set up the picture', 'You buy a call with a strike of ₹100. The premium is ₹6. Draw a line along the bottom for the final price of the share. Draw another up the side for your gain or loss. Above zero you gain. Below zero you lose.'],
+      ['Read the flat part', 'If the share ends below ₹100, you do not use the call. You lose ₹6, whether it ends at ₹99 or at ₹50. So the line is flat at −6. This is the good side of buying an option. Your loss has a floor.'],
+      ['Read the bend and the slope', 'At ₹100 the line bends and starts to climb. Each extra rupee in the share gives you one more rupee. At ₹104 the right is worth ₹4, but you paid ₹6, so you are down ₹2. At ₹106 you break even. Only above ₹106 do you make a profit. So a rise from ₹100 to ₹104 still loses money.'],
+      ['See what happens before expiry', 'You can also sell the call before the last day. Its price then includes time value, which pays for what could still happen. As the days pass, less can happen, so this part shrinks. It can also shrink when the crowd calms down, such as after company results. The share can stand still while your call loses value.'],
+      ['Meet the five Greeks', 'Delta says how much the option’s price moves when the share moves ₹1. Gamma says how much delta itself changes after that move. Theta says how much value the option gains or loses as one day passes. Vega says how much its price moves when implied volatility changes by one point. Rho says how much it moves when interest rates change.'],
+      ['Join two calls', 'Buy the ₹100 call for ₹6. Sell a ₹110 call and receive ₹2. You have paid ₹4 in total. Now your loss stops at ₹4, but your gain stops too. Above ₹110, each rupee you earn on the first call is a rupee you owe on the second. So the line is flat, then climbs, then goes flat again.'],
+      ['Know how others have done', 'In September 2024, SEBI, India’s market regulator, published figures on more than 1 crore individual traders in equity futures and options. Over FY22 to FY24, 93% of them lost money. The average loss was around ₹2 lakh each, including costs. Only 1% earned more than ₹1 lakh after costs. These figures cover futures and options together. They are not about option buyers alone.'],
+    ],
+    lab: 'options', tryIt: 'Keep Leg 1 on Buy call at 100. Set Leg 2 to Sell call and Strike 2 to 110. Move Scenario spot from 90 to 130 and find the two flat ends of the Expiry line. Now set Leg 2 to Off and Scenario spot to 100. Look at the current net value, 6.833. Move Days remaining from 180 to 30, and it falls to 2.4934. Put the days back. Then move Volatility % from 20 to 40, and it rises to 12.2926. The spot price never moved.',
+    formula: 'Profit on a call you bought = max(final price − strike, 0) − premium. Profit on a put you bought = max(strike − final price, 0) − premium.',
+    formulaWords: 'The word max means “pick the larger one”. For a call, subtract the strike from the final price. If that is below zero, use zero, because you would not use the option. Then subtract the premium you paid. For a put, subtract the final price from the strike instead. This is your result on the last day, before trading costs.',
+    walkthrough: [
+      'You buy the ₹100 call for ₹6. These are the results on the last day.',
+      'The share ends at ₹98: 0 − 6 = −₹6.',
+      'The share ends at ₹104: (104 − 100) − 6 = −₹2. The price is above the strike, but you lost.',
+      'The share ends at ₹106: 6 − 6 = ₹0. This is the break-even.',
+      'The share ends at ₹115: 15 − 6 = ₹9.',
+    ],
+    example: 'Now use both calls. You bought the ₹100 call for ₹6 and sold the ₹110 call for ₹2, so you paid ₹4. At ₹98 both are worth nothing, and you lose ₹4. At ₹104 your call pays ₹4, so you break even. At ₹115 your call pays ₹15, but you owe ₹5 on the other. That is 15 − 5 − 4 = ₹6. At ₹130 it is 30 − 20 − 4, which is still ₹6.',
+    deeper: 'Let us put numbers on two of the Greeks. Say a call has a delta of 0.55 and a gamma of 0.04. The share rises by ₹1. The call gains about 55 paise. Delta then goes up to about 0.59, so the next rupee gives a little more. These are good guesses for small moves only. After a big move, or after some days, you need new numbers.\n\nCheck the units. One app may show theta for a day and another for a year. Vega is often given for one point of volatility, such as from 20% to 21%.\n\nWhy do so many small traders struggle with options? The pieces are in this lesson. The move must be big enough to beat the premium. It must come before expiry. Time value shrinks each day. Then the gap between the buying and selling price, brokerage and tax take their share.\n\nSelling options is not an easy way out. The seller collects the premium but may face a very large loss. If the contract allows it, a seller can also be assigned before the last day.',
+    code: `# Buy the 100 call for 6, sell the 110 call for 2
+for s in [98, 104, 108, 110, 115]:
+    bought = max(s - 100, 0) - 6
+    sold = 2 - max(s - 110, 0)
+    print("Final price:", s, "Profit:", bought + sold)`,
+    trap: 'The payoff line shows the last day. It does not show what you can sell the option for today. Before you judge a trade halfway, look at the option’s real price in the market.',
+    realLife: 'Many trading apps draw a payoff chart when you pick an option. Find the bend, the break-even and the largest loss before you read anything else. Some also list the Greeks beside each strike. When someone online shows a big gain from one option, remember the SEBI figures. You are seeing one result, not the many that were never posted.',
+    recap: [
+      'A bought option can lose only its premium, plus trading costs.',
+      'A call’s break-even is the strike plus the premium.',
+      'Time passing and calmer markets can both shrink an option’s price.',
+      'Being right about direction is not enough. Size and timing count too.',
+    ],
+    scene: { kind: 'line', series: [['Your profit', [-6, -6, -6, -6, -6, -6, -6, -6, -6, -6, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]], frames: [
+      { say: 'The final price goes from ₹90 on the left to ₹115 on the right.', to: 1, levels: [['No gain, no loss', 0]] },
+      { say: 'Up to ₹100, the call is not used. You lose the ₹6 premium.', to: 11, levels: [['No gain, no loss', 0]] },
+      { say: 'At ₹104 the line has started to climb, but you are still down ₹2.', to: 15, levels: [['No gain, no loss', 0]] },
+      { say: 'At ₹106 you break even.', to: 17, levels: [['No gain, no loss', 0]] },
+      { say: 'At ₹115 you are up ₹9.', to: 26, levels: [['No gain, no loss', 0]] },
+    ] },
+    quiz: [
+      ['You buy a put with a strike of ₹90 for ₹3. At what final price do you break even, before costs?', '₹87', '₹93', 'A put gains when the price falls. You need the right to sell at ₹90 to be worth ₹3, so the price must be 90 − 3 = 87. Adding the premium gives 93, but that works for a call.'],
+      ['Which Greek tells you what happens when people expect bigger price moves?', 'Vega', 'Theta', 'Vega measures the effect of implied volatility, which is the movement people expect. Theta is about time passing. Both can change the price while the share stands still, so they are easy to mix up.'],
+      ['You bought the ₹100 call and sold the ₹110 call. Why does your profit stop growing above ₹110?', 'You owe on the second call what you earn on the first', 'Both calls become worthless', 'Above ₹110 both calls are worth something. Each extra rupee you gain on one, you pay on the other. The flat line looks as if nothing is happening, but two moves are cancelling out.'],
+    ],
+    recall: 'Draw the payoff line of a ₹100 call that costs ₹6. Show a friend where it bends and where it breaks even. Then explain one way a buyer can be right about the direction and still lose.',
+    reading: ['SEBI: how individual F&O traders did, FY22 to FY24', 'https://www.sebi.gov.in/media-and-notifications/press-releases/sep-2024/updated-sebi-study-reveals-93-of-individual-traders-incurred-losses-in-equity-fando-between-fy22-and-fy24-aggregate-losses-exceed-1-8-lakh-crores-over-three-years_86906.html', 'The regulator’s own summary of how many traders lost money, how much they lost and what they paid in costs.'],
+  },
+]
+
+export default contracts

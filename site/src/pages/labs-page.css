@@ -1,0 +1,49 @@
+.labs-page { --lab-signal: var(--cyan); --lab-violet: var(--violet) }
+.lab-mast {
+  display: grid; grid-template-columns: 1fr 30%; align-items: center; gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem); margin-block: .8rem 1.5rem;
+  background: linear-gradient(105deg, var(--panel) 45%, transparent),
+    repeating-linear-gradient(135deg, var(--grid) 0 1px, transparent 1px 8px), var(--panel);
+  border: 1px solid var(--border); border-inline-start: 4px solid var(--lab-signal);
+}
+.lab-mast p { color: var(--muted); margin-top: .6rem; max-width: 56ch }
+.lab-signal { width: 100%; fill: var(--accent); stroke: var(--border) }
+.lab-signal path { fill: none }
+.lab-signal path + path { stroke: var(--lab-signal); stroke-width: 3; stroke-dasharray: 1; animation: lab-trace .55s ease-out }
+@keyframes lab-trace { from { stroke-dashoffset: 1 } }
+.lab-sector { margin-block: 2rem }
+.lab-sector header { display: flex; align-items: center; gap: .8rem; margin-bottom: .85rem }
+.lab-sector header::after { content: ''; flex: 1; border-top: 1px solid var(--border) }
+.lab-sector header span { border: 1px solid currentColor; padding: .25rem .45rem; white-space: nowrap }
+.lab-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .7rem }
+.lab-tile {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: .8rem;
+  padding: 1rem; background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  transition: border-color .16s, background .16s;
+}
+.lab-tile:is(:hover,:focus-visible) { border-color: var(--lab-signal); background: var(--raised); text-decoration: none }
+.lab-tile strong { display: block; font: 600 1.45rem/1.12 var(--heading); margin-bottom: .4rem }
+.lab-tile span { display: block; color: var(--muted); line-height: 1.4 }
+.lab-tile small, .lab-return { font: 600 .8rem/1.8 var(--mono) }
+.lab-tile svg { transition: translate .16s }
+.lab-tile:hover svg { translate: 3px }
+.labs-page :is(.lab-mast,.lab-sector header,.lab-workbench) > .eyebrow,
+.lab-mast .eyebrow, .lab-tile :is(small,svg), .lab-return { color: var(--lab-signal) }
+.lab-workbench > .eyebrow { border-bottom: 1px solid var(--border); padding-bottom: .75rem; margin-bottom: 1rem }
+.lab-flagship {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: 1rem; padding: clamp(1rem, 3vw, 1.65rem); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 11%, var(--panel)), var(--panel) 65%);
+  animation: rise .45s .08s both;
+}
+.lab-flagship > svg { color: var(--accent) }
+.lab-flagship p { max-width: 62ch; color: var(--muted); margin-top: .25rem }
+@media (max-width: 620px) {
+  .lab-mast { grid-template-columns: 1fr }
+  .lab-signal { display: none }
+  .lab-sector h2 { font-size: 1.6rem }
+  .lab-tile { padding: .85rem; gap: .55rem }
+  .lab-flagship { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .6rem }
+  .lab-flagship .action { grid-column: 2; justify-self: start }
+}

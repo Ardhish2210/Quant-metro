@@ -1,0 +1,22 @@
+.qm-desk, .qd-card, .qm-desk form, .qm-desk label { display: grid; gap: .85rem; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere }
+.qm-desk :is(input,select) { width: 100%; min-width: 0 }
+.qm-desk label { gap: .3rem }
+.qd-main, .qd-grid, .qd-fields { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: start }
+.qd-grid, .qd-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)) }
+.qd-grid > div { border-left: 3px solid var(--border); padding-left: .6rem; font-size: .92rem; color: var(--muted) }
+.qd-grid b { display: block; color: var(--text); font: 600 1rem var(--mono) }
+.qd-card { align-content: start; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg) }
+.qd-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap }
+.qd-chart { color: var(--blue); font: .79rem var(--mono) }
+.qd-chart svg { width: 100%; display: block; margin-bottom: .5rem }
+.qd-price { font: 600 1.65rem var(--mono); border-radius: 6px }
+.qd-price.up { animation: qd-up .7s both }
+.qd-price.down { animation: qd-down .7s both }
+@keyframes qd-up { from { color: var(--blue); translate: 0 6px } }
+@keyframes qd-down { from { color: var(--orange); translate: 0 -6px } }
+.qd-tip { transition: cy .32s }
+.qm-desk small { color: var(--muted) }
+.qm-desk [role=alert] { color: var(--orange) }
+.qm-desk [role=status] { color: var(--accent) }
+.qm-desk details[open] > summary { margin-bottom: .8rem }
+.qm-desk details details { padding-block: .6rem; border-top: 1px solid var(--border) }

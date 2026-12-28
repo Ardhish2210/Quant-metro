@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:03.445
+Can you teach a computer to check your arithmetic?
+
+00:00:03.575 --> 00:00:07.300
+In Python, give a list of closing prices a name.
+
+00:00:07.430 --> 00:00:11.030
+Now each calculation can use that same list.
+
+00:00:11.770 --> 00:00:14.470
+Start with the average daily result.
+
+00:00:14.600 --> 00:00:18.600
+Big gains and big losses can average out to zero.
+
+00:00:18.730 --> 00:00:24.205
+Standard deviation measures how widely those results vary around the average.
+
+00:00:24.945 --> 00:00:30.020
+Suppose an alarm catches every crash but also rings on quiet days.
+
+00:00:30.150 --> 00:00:34.900
+To judge a warning, count actual crashes among all the times it rang.
+
+00:00:35.640 --> 00:00:38.840
+Could a striking result come from chance alone?
+
+00:00:38.970 --> 00:00:45.720
+A p value tells us how often a specified chance model would produce something at least as extreme.
+
+00:00:46.460 --> 00:00:49.610
+Plot share returns against market returns.
+
+00:00:49.740 --> 00:00:54.065
+Correlation describes how closely the dots follow a straight line.
+
+00:00:54.195 --> 00:00:57.045
+The slope tells us how steep that line is.
+
+00:00:57.785 --> 00:01:00.460
+Next, put the dates back in order.
+
+00:01:00.590 --> 00:01:07.290
+A price can wander far from its starting point while its daily changes keep a fairly steady spread.
+
+00:01:08.030 --> 00:01:11.655
+Two wandering prices may still travel together.
+
+00:01:11.785 --> 00:01:15.535
+Scale one price before subtracting it from the other.
+
+00:01:15.665 --> 00:01:19.065
+Does the gap keep returning towards a stable level?
+
+00:01:19.805 --> 00:01:25.705
+For a portfolio return, multiply each return by its share of the money, then add.
+
+00:01:25.835 --> 00:01:30.485
+Portfolio risk also depends on how the holdings move together.
+
+00:01:31.225 --> 00:01:34.900
+Before trusting those sums, check for repeated dates.
+
+00:01:35.030 --> 00:01:38.980
+Two identical daily rows need only one copy.
+
+00:01:39.110 --> 00:01:43.485
+Two different closing prices for that day need investigation.
+
+00:01:44.225 --> 00:01:46.875
+Now follow the money across days.
+
+00:01:47.005 --> 00:01:50.555
+Each percentage change applies to the new balance.
+
+00:01:50.685 --> 00:01:56.610
+A twenty percent gain followed by a twenty percent loss leaves you four percent behind.
+
+00:01:57.350 --> 00:02:00.250
+How bumpy was the journey along the way?
+
+00:02:00.380 --> 00:02:06.105
+The Sharpe ratio weighs return above a safe rate against overall variation.
+
+00:02:06.235 --> 00:02:11.135
+The Sortino ratio focuses on returns falling short of a target.
+
+00:02:11.875 --> 00:02:14.575
+A chart can also fool our count.
+
+00:02:14.705 --> 00:02:17.930
+One average might stay above another for weeks.
+
+00:02:18.060 --> 00:02:22.185
+Only the day it moves from below to above marks that crossing.
+
+00:02:22.925 --> 00:02:26.800
+Even without a trade, a sixty forty split can change.
+
+00:02:26.930 --> 00:02:33.930
+When one holding grows faster, restoring the original balance means moving some money to the other holding.
+
+00:02:34.670 --> 00:02:37.995
+Now compare daily returns with a bell curve.
+
+00:02:38.125 --> 00:02:40.825
+Count the days far from the average.
+
+00:02:40.955 --> 00:02:44.505
+Does the curve allow for enough of those extreme days?
+
+00:02:45.245 --> 00:02:47.795
+Leave a simple check in your notebook.
+
+00:02:47.925 --> 00:02:51.875
+Four closing prices give three changes between them.
+
+00:02:52.005 --> 00:02:56.655
+Someone starting with your prices should be able to reproduce every step.

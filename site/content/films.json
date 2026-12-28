@@ -1,0 +1,423 @@
+[
+  {
+    "duration": 153.5,
+    "chapters": [
+      {
+        "id": "spread",
+        "start": 0
+      },
+      {
+        "id": "market-plumbing",
+        "start": 17.45
+      },
+      {
+        "id": "asset-classes",
+        "start": 33.25
+      },
+      {
+        "id": "order-types",
+        "start": 48.1
+      },
+      {
+        "id": "margin-leverage",
+        "start": 63.8
+      },
+      {
+        "id": "short-selling",
+        "start": 78.75
+      },
+      {
+        "id": "market-index",
+        "start": 91.9
+      },
+      {
+        "id": "trading-costs",
+        "start": 107.2
+      },
+      {
+        "id": "compound-value",
+        "start": 122
+      },
+      {
+        "id": "beating-the-market",
+        "start": 138.2
+      }
+    ]
+  },
+  {
+    "duration": 162.6,
+    "chapters": [
+      {
+        "id": "candlesticks",
+        "start": 0
+      },
+      {
+        "id": "price-structure",
+        "start": 14.5
+      },
+      {
+        "id": "trend-momentum",
+        "start": 27.75
+      },
+      {
+        "id": "range-volume",
+        "start": 43.9
+      },
+      {
+        "id": "chart-evidence",
+        "start": 60.4
+      },
+      {
+        "id": "financial-statements",
+        "start": 73.95
+      },
+      {
+        "id": "company-ratios",
+        "start": 87.6
+      },
+      {
+        "id": "discounted-cash-flow",
+        "start": 101.25
+      },
+      {
+        "id": "bond-yields",
+        "start": 120.45
+      },
+      {
+        "id": "futures-options",
+        "start": 134.7
+      },
+      {
+        "id": "option-payoffs",
+        "start": 148.55
+      }
+    ]
+  },
+  {
+    "duration": 149.8,
+    "chapters": [
+      {
+        "id": "position-sizing",
+        "start": 0
+      },
+      {
+        "id": "expectancy",
+        "start": 30.9
+      },
+      {
+        "id": "drawdown-recovery",
+        "start": 53.15
+      },
+      {
+        "id": "concentration-risk",
+        "start": 72.95
+      },
+      {
+        "id": "risk-of-ruin",
+        "start": 94.55
+      },
+      {
+        "id": "trading-biases",
+        "start": 114.05
+      },
+      {
+        "id": "trading-plan",
+        "start": 131.9
+      }
+    ]
+  },
+  {
+    "duration": 144.55,
+    "chapters": [
+      {
+        "id": "paper-setup",
+        "start": 0
+      },
+      {
+        "id": "trade-journal",
+        "start": 37.6
+      },
+      {
+        "id": "weekly-review",
+        "start": 70.65
+      },
+      {
+        "id": "paper-readiness",
+        "start": 109.35
+      }
+    ]
+  },
+  {
+    "duration": 177.1,
+    "chapters": [
+      {
+        "id": "quant-first-cell",
+        "start": 0
+      },
+      {
+        "id": "quant-tail-shapes",
+        "start": 11.45
+      },
+      {
+        "id": "quant-bayes-alarm",
+        "start": 24.65
+      },
+      {
+        "id": "quant-noise-budget",
+        "start": 35.35
+      },
+      {
+        "id": "quant-market-slope",
+        "start": 46.15
+      },
+      {
+        "id": "quant-time-memory",
+        "start": 57.5
+      },
+      {
+        "id": "quant-shared-walk",
+        "start": 67.75
+      },
+      {
+        "id": "quant-matrix-mix",
+        "start": 79.5
+      },
+      {
+        "id": "quant-clean-bars",
+        "start": 90.95
+      },
+      {
+        "id": "quant-growth-chain",
+        "start": 103.95
+      },
+      {
+        "id": "quant-risk-scorecard",
+        "start": 117.05
+      },
+      {
+        "id": "quant-cross-picture",
+        "start": 131.6
+      },
+      {
+        "id": "quant-balanced-diary",
+        "start": 142.65
+      },
+      {
+        "id": "quant-bell-audit",
+        "start": 154.35
+      },
+      {
+        "id": "quant-auditable-notebook",
+        "start": 164.95
+      }
+    ]
+  },
+  {
+    "duration": 166.8,
+    "chapters": [
+      {
+        "id": "research-family-map",
+        "start": 0
+      },
+      {
+        "id": "research-clock-audit",
+        "start": 14.25
+      },
+      {
+        "id": "research-forward-folds",
+        "start": 26.9
+      },
+      {
+        "id": "research-search-tax",
+        "start": 38.5
+      },
+      {
+        "id": "research-turnover-bill",
+        "start": 49.35
+      },
+      {
+        "id": "research-block-paths",
+        "start": 61.8
+      },
+      {
+        "id": "research-regime-gate",
+        "start": 75.6
+      },
+      {
+        "id": "research-build-averages",
+        "start": 89.9
+      },
+      {
+        "id": "research-build-rebound",
+        "start": 103.15
+      },
+      {
+        "id": "research-build-high",
+        "start": 117.3
+      },
+      {
+        "id": "research-build-channel",
+        "start": 128.5
+      },
+      {
+        "id": "research-build-spread",
+        "start": 141.6
+      },
+      {
+        "id": "research-two-verdicts",
+        "start": 153.9
+      }
+    ]
+  },
+  {
+    "duration": 152.45,
+    "chapters": [
+      {
+        "id": "pilot-readiness-checklist",
+        "start": 0
+      },
+      {
+        "id": "pilot-shadow-journal",
+        "start": 33.2
+      },
+      {
+        "id": "pilot-slippage-ledger",
+        "start": 63.15
+      },
+      {
+        "id": "pilot-stop-and-reconcile",
+        "start": 93
+      },
+      {
+        "id": "pilot-quarterly-scale-gate",
+        "start": 122.4
+      }
+    ]
+  },
+  {
+    "duration": 180.35,
+    "chapters": [
+      {
+        "id": "quant-two-branch-replication",
+        "start": 0
+      },
+      {
+        "id": "quant-black-scholes-benchmark",
+        "start": 9.6
+      },
+      {
+        "id": "quant-greek-hedge-drift",
+        "start": 18.95
+      },
+      {
+        "id": "quant-volatility-map",
+        "start": 28.75
+      },
+      {
+        "id": "quant-volatility-trade-legs",
+        "start": 38.55
+      },
+      {
+        "id": "quant-fragile-frontier",
+        "start": 46.6
+      },
+      {
+        "id": "quant-market-prior",
+        "start": 55.35
+      },
+      {
+        "id": "quant-risk-budget-tail",
+        "start": 64.45
+      },
+      {
+        "id": "quant-kelly-compounding",
+        "start": 72.7
+      },
+      {
+        "id": "quant-combine-and-target",
+        "start": 81.45
+      },
+      {
+        "id": "quant-feature-to-forecast",
+        "start": 91.35
+      },
+      {
+        "id": "quant-purge-label-windows",
+        "start": 100.65
+      },
+      {
+        "id": "quant-barrier-and-veto",
+        "start": 108.8
+      },
+      {
+        "id": "quant-sequence-memory",
+        "start": 117.8
+      },
+      {
+        "id": "quant-queue-and-inventory",
+        "start": 124.95
+      },
+      {
+        "id": "quant-slicing-shortfall",
+        "start": 133.8
+      },
+      {
+        "id": "quant-pair-search",
+        "start": 142.85
+      },
+      {
+        "id": "quant-moving-hedge-ratio",
+        "start": 153.4
+      },
+      {
+        "id": "quant-pca-and-style",
+        "start": 162.1
+      },
+      {
+        "id": "quant-carry-and-momentum",
+        "start": 170.75
+      }
+    ]
+  },
+  {
+    "duration": 159.85,
+    "chapters": [
+      {
+        "id": "mastery-swing-casebook",
+        "start": 0
+      },
+      {
+        "id": "mastery-system-replay",
+        "start": 16.25
+      },
+      {
+        "id": "mastery-volatility-income",
+        "start": 35.25
+      },
+      {
+        "id": "mastery-factor-mandate",
+        "start": 54.95
+      },
+      {
+        "id": "mastery-brownian-clock",
+        "start": 72.8
+      },
+      {
+        "id": "mastery-ito-correction",
+        "start": 91.75
+      },
+      {
+        "id": "mastery-pricing-interview",
+        "start": 108.95
+      },
+      {
+        "id": "mastery-puzzle-bench",
+        "start": 126.05
+      },
+      {
+        "id": "mastery-research-renewal",
+        "start": 142.6
+      }
+    ]
+  }
+]

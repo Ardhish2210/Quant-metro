@@ -1,0 +1,71 @@
+.qm-sim { font-size: .96rem; overflow-wrap: anywhere; line-height: 1.4 }
+.qm-sim :where(div, form, fieldset, label, section) { min-width: 0 }
+.qm-sim h2 { font-size: 1.65rem }
+.qm-sim p, .qm-sim dt { font-size: .89rem; color: var(--muted) }
+.qm-sim b, .qm-sim dd, .qm-sim strong { font: 600 .86rem var(--mono) }
+.qm-sim strong { letter-spacing: .07em }
+.qm-sim button, .qm-sim select { padding: .45rem .72rem }
+.qm-sim button[aria-pressed=true] { color: var(--cyan); background: var(--raised); border-color: currentColor }
+.qm-sim button.sim-primary { background: var(--signal); color: var(--on-signal); border-color: var(--signal) }
+.qm-sim button:disabled { opacity: .52; cursor: not-allowed }
+.qm-sim .sim-up { color: var(--accent) }
+.qm-sim .sim-down { color: var(--copper) }
+.qm-sim .sim-row { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; justify-content: space-between }
+.qm-sim.sim-stack, .qm-sim :is(.sim-stack, .sim-pair, .sim-work, .sim-ticket, .sim-watch) {
+  display: grid; gap: .8rem; grid-template-columns: minmax(0, 1fr); align-content: start;
+}
+.qm-sim .sim-card, .qm-sim .sim-stats {
+  border: 1px solid var(--border); background: var(--panel); border-radius: 7px; padding: clamp(.7rem, 1.4vw, 1.15rem);
+}
+.qm-sim .sim-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.6rem, 100%), 1fr)); gap: .75rem }
+.qm-sim .sim-stats dd { font-size: 1rem }
+.qm-sim .sim-stats div:first-child { color: var(--cyan) }
+.qm-sim .sim-pair { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.qm-sim .sim-watch { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem }
+.qm-sim .sim-watch button { flex-wrap: wrap; gap: .2rem .65rem; padding-inline: .2rem }
+.qm-sim .sim-level { position: relative; padding: .23rem .3rem }
+.qm-sim .sim-level i { position: absolute; inset: 1px 0; background: currentColor; opacity: .11 }
+.qm-sim .sim-ticket { border-top: 2px solid var(--cyan) }
+.qm-sim .sim-touch > div { display: grid; gap: .1rem; background: var(--bg); border: 1px solid var(--border); padding: .45rem .6rem }
+.qm-sim .sim-touch b { font-size: 1.07rem }
+.qm-sim .sim-touch small { color: var(--muted) }
+.qm-sim .sim-ticket fieldset { display: grid; gap: .55rem; padding: .75rem; background: var(--raised) }
+.qm-sim .sim-ticket legend { color: var(--violet); font-weight: bold; background: var(--panel); padding-inline: .3rem }
+.qm-sim .sim-ticket :is(input, select) { display: block; width: 100%; margin-top: .25rem; padding: .5rem }
+.qm-sim details p { margin-top: .6rem }
+.qm-sim :is(.qm-chart, .sim-ticket, .sim-depth, .sim-ledger, .sim-review) { scroll-margin-top: 5rem }
+.qm-sim .sim-heading {
+  padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--border); border-inline-start: 4px solid var(--signal);
+  background: linear-gradient(110deg, var(--panel) 42%, transparent),
+    repeating-linear-gradient(130deg, var(--grid) 0 1px, transparent 1px 8px), var(--panel);
+}
+.qm-sim .sim-heading h1 { margin-block: .2rem .4rem }
+.qm-sim .sim-heading button { color: var(--violet); border-color: currentColor }
+.qm-sim .sim-playback { border-radius: 3px; background: var(--raised) }
+.qm-sim .sim-playback b { display: flex; align-items: center; gap: .65rem; padding-inline: .35rem }
+.qm-sim .sim-playback b::before { content: ''; width: 7px; height: 7px; background: var(--copper); border-radius: 50% }
+.qm-sim .sim-playback[data-playing] b::before { background: var(--accent); animation: workspace-pulse 2s ease-out infinite }
+.qm-sim .sim-jump { display: flex; flex-wrap: wrap; gap: .45rem }
+.qm-sim .sim-jump button { font-size: .82rem; color: var(--muted); padding: .35rem .65rem; min-height: 38px }
+.qm-sim .sim-jump button:hover { color: var(--accent) }
+.qm-sim :is(.sim-ledger, .sim-coach) { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem }
+.qm-sim .sim-ledger li { border-left: 2px solid var(--border); padding: .8rem; background: var(--bg); animation: rise .23s both }
+.qm-sim .sim-ledger li .sim-pair { margin-block: .4rem }
+.qm-sim .sim-coach { border-top: 2px solid var(--violet) }
+.qm-sim .sim-coach .eyebrow { color: var(--violet) }
+.qm-sim .sim-level i { transition: width .3s ease }
+.qm-sim .sim-watch button b, .qm-sim .sim-row b, .qm-sim dd { letter-spacing: -.02em }
+.qm-sim button.sim-primary:not(:disabled):hover { color: var(--on-signal); background: #edffb5 }
+.qm-sim .sim-stats dt { margin-bottom: .22rem }
+.qm-sim .sim-ticket [role=status]:not(:empty) { padding: .7rem; background: var(--bg); color: var(--cyan) }
+.qm-sim :is(.sim-ledger, .sim-coach) a { text-decoration: underline }
+@media (max-width: 410px) {
+  .qm-sim .sim-watch button { font-size: .82rem }
+  .qm-sim .sim-watch b { font-size: .73rem }
+  .qm-sim .sim-row { column-gap: .38rem }
+  .qm-sim .sim-level b { font-size: .78rem }
+}
+@media (min-width: 850px) {
+  .qm-sim .sim-work { grid-template-columns: minmax(0, 1.85fr) minmax(21rem, 1fr) }
+  .qm-sim .sim-work > .sim-stack:last-child { align-self: start }
+}

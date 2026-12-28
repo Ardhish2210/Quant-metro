@@ -1,0 +1,45 @@
+.recap {
+  display: grid; gap: .8rem; grid-template-columns: minmax(0, 1fr);
+  padding: clamp(.75rem, 2vw, 1.45rem); background: var(--panel);
+  border: 1px solid var(--border); border-top: 3px solid var(--film-line); color: var(--text);
+  min-width: 0; overflow-wrap: anywhere;
+}
+.recap-heading, .recap-tools { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between; align-items: center }
+.recap-heading .eyebrow { display: inline-flex; align-items: center; gap: .4rem; color: var(--film-line) }
+[data-theme=light] .recap-heading .eyebrow { color: var(--accent) }
+.recap-heading > span { color: var(--muted); font: .75rem/1.4 var(--mono) }
+.recap h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.15rem) }
+.recap video { width: 100%; height: auto; aspect-ratio: 16/9; background: #0a1112; display: block; border: 1px solid var(--border) }
+.recap video::cue { color: #f8fffc; background: #081111eb; font-family: 'Atkinson Hyperlegible', sans-serif }
+.recap-tools { font-size: .88rem; color: var(--muted) }
+.recap-tools span { margin-right: auto }
+.recap-tools a, .recap-full { font-weight: 700 }
+.recap details { border-top: 1px solid var(--border) }
+.recap summary { padding-top: .75rem; font-size: 1rem }
+.recap-chapters ol { display: grid; gap: .3rem; margin-top: .75rem; padding: 0; list-style: none; max-height: 20rem; overflow-y: auto }
+.recap-chapters li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; align-items: center }
+.recap-chapters li button {
+  display: flex; text-align: left; justify-content: flex-start; border: 0; border-left: 3px solid transparent;
+  padding: .65rem .45rem; border-radius: 0; gap: .7rem; line-height: 1.3; font-size: .96rem;
+}
+.recap-chapters li button:focus-visible { outline-offset: -3px }
+.recap-chapters li button[aria-current] { background: var(--raised); border-left-color: var(--film-line) }
+.recap-chapters li span { font: 600 .79rem var(--mono); color: var(--muted); flex-shrink: 0 }
+.recap-chapters li a { font-size: .87rem }
+.recap-transcript section { max-width: 70ch; margin: 1rem 0 }
+.recap-transcript p { font-size: 1.03rem; line-height: 1.65; margin: .4rem 0 }
+.recap-card { padding: .9rem; grid-template-rows: auto 1fr auto auto; transition: border-color .2s }
+.recap-card h2 { font-size: 1.55rem }
+.recap-card:hover, .recap-card:focus-within { border-color: var(--film-line) }
+.recap-full { display: inline-flex; align-items: center; gap: .4rem; width: fit-content; font-size: .9rem }
+.recap-gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)) }
+.recap-gallery > section { animation: rise .36s ease-out both }
+.recap-page { width: min(100%, 56rem); margin-inline: auto }
+.recap-page nav { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between }
+.recap-library h1, .recap-page h1 { margin-block: .25rem .6rem }
+.recap-library header p { max-width: 64ch }
+@media (max-width: 460px) {
+  .recap-chapters li { grid-template-columns: minmax(0, 1fr) 3.4rem; gap: .35rem }
+  .recap-chapters li button { font-size: .88rem; gap: .4rem }
+  .recap-chapters li a { font-size: .8rem; text-align: center }
+}
